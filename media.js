@@ -72,14 +72,21 @@ function vids(){
      VIDEOS[sk].map(v=>{const [id,ch,len,vn,tv,te]=v,seen=SEEN()['v:'+id];
       const media=PLAY===id?'<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&cc_load_policy=1" title="'+esc(V?tv:te)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
        :'<button type="button" class="vthumb" data-vid="'+id+'" aria-label="'+(V?'Xem: ':'Play: ')+esc(V?tv:te)+'"><img loading="lazy" alt="" onerror="this.remove()" src="https://i.ytimg.com/vi/'+id+'/mqdefault.jpg"><span class="vplay">▶</span>'+(len?'<span class="vlen">'+len+'</span>':'')+'</button>';
-      return '<div class="vcard'+(seen?' seen':'')+'">'+media+'<div class="vmeta"><b>'+esc(V?tv:te)+'</b><span>'+(vn?'🇻🇳 ':'🇬🇧 ')+esc(ch)+(seen?' · ✓ '+(V?'đã xem':'watched'):'')+'</span></div></div>'}).join('')+'</div>';
+      const stop=PLAY===id?'<button type="button" class="ghost mini vstop" data-vstop="1">✕ '+(V?'Tắt video':'Stop video')+'</button>':'';
+      return '<div class="vcard'+(seen?' seen':'')+'">'+media+'<div class="vmeta"><b>'+esc(V?tv:te)+'</b><span>'+(vn?'🇻🇳 ':'🇬🇧 ')+esc(ch)+(seen?' · ✓ '+(V?'đã xem':'watched'):'')+'</span>'+stop+'</div></div>'}).join('')+'</div>';
   });
 }
+function stopVideo(){if(!PLAY)return;PLAY=null;vids()}
+/* Chuyển tab hoặc rời app thì tắt video, tránh tiếng chạy ngầm */
+function checkView(){if(!PLAY)return;const sk=Object.keys(VIDEOS).find(k=>VIDEOS[k].some(v=>v[0]===PLAY));const view=$('v-'+sk);if(!view||!view.classList.contains('on'))stopVideo()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVideo()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-v]'))setTimeout(checkView,0)},true);
 document.addEventListener('click',e=>{
+  if(e.target.closest('[data-vstop]')){stopVideo();return}
   const b=e.target.closest('[data-vid]');if(!b)return;
   PLAY=b.dataset.vid;SEEN()['v:'+PLAY]=1;A.save();vids();
 });
 
-const prev=A.onRender;A.onRender=()=>{if(prev)prev();heroes();vids()};
+const prev=A.onRender;A.onRender=()=>{if(prev)prev();heroes();checkView();vids()};
 heroes();vids();
 })();
