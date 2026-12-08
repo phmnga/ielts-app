@@ -256,6 +256,13 @@ button.ghost,.btn.ghost{background:var(--main);color:var(--acc)}
 .okw{color:var(--mintd)}.badw{color:#d33;text-decoration:underline wavy}
 .shPanel select{margin-left:6px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
 .shPanel audio,.shWrap audio{width:100%}
+.libstage{margin:16px 0 6px;font-size:15px;color:var(--acc)}details .libstage{cursor:pointer;font-weight:700}
+.libitem{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.libic{font-size:24px;min-width:30px;text-align:center}.libtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.libview{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column}.libview.on{display:flex}
+.libbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line);padding-top:max(10px,env(safe-area-inset-top))}
+.libbar b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.libhow{margin:0;padding:8px 14px;background:var(--sun)}.libview iframe{flex:1;width:100%;border:0;background:#fff}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .vcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .vcard.seen{opacity:.92}
@@ -692,6 +699,7 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hos
 <script src="tips.js"></script>
 <script src="media.js"></script>
 <script src="shadow.js"></script>
+<script src="library.js"></script>
 <script src="grammar-data.js"></script>
 <script src="grammar-more.js"></script>
 <script src="grammar.js"></script>
