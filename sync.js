@@ -9,7 +9,7 @@ const TX={vi:{title:'Đồng bộ giữa các máy',desc:'Đăng nhập Google �
 const t=()=>TX[A.S.lang]||TX.vi;
 let lastSig='',user=null,status='',timer=null,unsub=null,db=null,auth=null,applying=false;
 
-const KEYS=['days','remind','lang','bestStreak','grammar','speak','words','ai','note'];
+const KEYS=['days','remind','lang','bestStreak','grammar','speak','words','ai','note','lessons'];
 function pack(){const o={};KEYS.forEach(k=>{if(A.S[k]!==undefined)o[k]=A.S[k]});o.updated=Date.now();return JSON.parse(JSON.stringify(o))}
 function merge(L,R){
   if(!R)return L;
@@ -24,6 +24,7 @@ function merge(L,R){
   out.bestStreak=Math.max(L.bestStreak||0,R.bestStreak||0);
   ['remind','lang','note'].forEach(k=>{out[k]=newer[k]!==undefined?newer[k]:(L[k]!==undefined?L[k]:R[k])});
   out.ai=(L.ai&&L.ai.key)?(newer===R&&R.ai&&R.ai.key?R.ai:L.ai):(R.ai||L.ai||{key:'',model:''});
+  const la=L.lessons||{},lb=R.lessons||{};out.lessons={d:{},r:{},aiD:uniq(la.aiD,lb.aiD,x=>x.id),aiR:uniq(la.aiR,lb.aiR,x=>x.id)};['d','r'].forEach(k=>{const A2=la[k]||{},B2=lb[k]||{};new Set([...Object.keys(A2),...Object.keys(B2)]).forEach(id=>{const a=A2[id],b=B2[id];out.lessons[k][id]=!a?b:!b?a:((a.best||a.score||0)>=(b.best||b.score||0)?a:b)})});
   out.updated=Math.max(L.updated||0,R.updated||0);
   return out;
 }

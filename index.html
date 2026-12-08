@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, warm and encouraging, a study companion for one person
    IDEA a pastel study planner: today's page with time blocks and stickers
@@ -18,13 +18,13 @@
    COLOUR pale sky ground, light-blue field band, mint, lavender and butter as block colours, deep navy ink, clear blue accent
    TYPE Fredoka for headings and numbers, Nunito for text
    LAYOUT laptop: rose band with ring + garden, then 2x2 blocks, then goals + reminders; phone: one column, bottom tab bar */
-:root{color-scheme:light dark;--bg:light-dark(#f4f9ff,#0f1722);--ink:light-dark(#16304d,#e6f1ff);--muted:light-dark(#5a7089,#a7bdd6);--card:light-dark(#ffffff,#18243a);--line:light-dark(#dbe8f6,#26364f);--main:light-dark(#cfe6ff,#15304d);--acc:light-dark(#1d6fd6,#8cc4ff);--mint:light-dark(#c8f0de,#1d4236);--mintd:light-dark(#2f9e74,#7ee0b5);--sun:light-dark(#ffe7a3,#4d3d12);--sund:light-dark(#b7790b,#ffd166);--sky:light-dark(#e3ddfb,#2c2447);--skyd:light-dark(#6047c9,#c3b4ff)}
+:root{color-scheme:light dark;--bg:light-dark(#edf2f7,#0e1520);--ink:light-dark(#1b2a3d,#e7eef8);--muted:light-dark(#5d6f84,#9fb1c7);--card:light-dark(#ffffff,#172233);--line:light-dark(#dfe7f0,#26344a);--main:light-dark(#e6effb,#1a2c47);--acc:light-dark(#2468d6,#7fb0ff);--mint:light-dark(#e3f6ee,#173a31);--mintd:light-dark(#18966a,#6fd9ad);--sun:light-dark(#fff3d6,#3d3215);--sund:light-dark(#b9770b,#ffcf66);--sky:light-dark(#eeeafd,#272247);--skyd:light-dark(#5d45c9,#bcaeff);--shadow:0 1px 2px rgb(16 40 80/.06),0 6px 20px rgb(16 40 80/.07)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
-h1,h2,h3,.num{font-family:Fredoka,Nunito,sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,.num{font-family:'Be Vietnam Pro',system-ui,sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0}
 h1{font-size:clamp(32px,6vw,46px);font-weight:700}
 h2{font-size:24px;font-weight:600;margin-bottom:14px}
 h3{font-size:20px;font-weight:600}
@@ -63,12 +63,12 @@ section{padding:30px 0 6px}
 .blk{border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px;border:2px solid transparent}
 .blk.done{border-color:var(--ink)}
 .blk .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.blk .min{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;white-space:nowrap}
+.blk .min{font-family:'Be Vietnam Pro',system-ui,sans-serif;font-weight:600;font-size:18px;white-space:nowrap}
 .blk ul{margin:0;padding-left:20px}
 .blk .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:4px}
 .c-speak{background:var(--main)}.c-listen{background:var(--sky)}.c-vocab{background:var(--mint)}.c-read{background:var(--sun)}
 .c-speak .acc{color:var(--acc)}.c-listen .acc{color:var(--skyd)}.c-vocab .acc{color:var(--mintd)}.c-read .acc{color:var(--sund)}
-button,.btn{font:700 16px Nunito,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:0;cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button,.btn{font:700 16px 'Be Vietnam Pro',system-ui,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:0;cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 button.ghost,.btn.ghost{background:var(--card);color:var(--ink)}
 button:focus-visible,.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 button:active{transform:translateY(1px)}
@@ -87,7 +87,7 @@ button:active{transform:translateY(1px)}
 .badge{border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;background:var(--line);color:var(--muted)}
 .badge.got{background:var(--sun);color:var(--ink)}
 label{font-weight:700;display:block;margin-bottom:6px}
-input[type=time]{font:600 18px Nunito,sans-serif;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+input[type=time]{font:600 18px 'Be Vietnam Pro',system-ui,sans-serif;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 .note{font-size:14px;color:var(--muted);margin-top:10px}
 .form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
 .tr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -114,7 +114,7 @@ input[type=time]{font:600 18px Nunito,sans-serif;padding:8px 12px;border-radius:
 .qbar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:12px 0 20px}
 .qbar i{display:block;height:100%;background:var(--acc);border-radius:999px;transition:width .3s}
 .qcard{background:var(--main);border-radius:28px;padding:clamp(20px,5vw,32px)}
-.qtext{font-family:Fredoka,Nunito,sans-serif;font-size:clamp(22px,5vw,28px);font-weight:600;line-height:1.3;margin:8px 0 18px}
+.qtext{font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:clamp(22px,5vw,28px);font-weight:600;line-height:1.3;margin:8px 0 18px}
 .opts{display:grid;gap:10px}
 .opts button{background:var(--card);color:var(--ink);justify-content:flex-start;border-radius:18px;font-size:18px;min-height:56px;border:2px solid transparent;text-align:left}
 .opts button.sel{border-color:var(--ink)}
@@ -135,7 +135,7 @@ input[type=time]{font:600 18px Nunito,sans-serif;padding:8px 12px;border-radius:
 .mode span{font-weight:600;font-size:14px;color:var(--muted)}
 .mode.sel{border-color:var(--acc);background:var(--main)}
 .speed{display:flex;align-items:center;gap:8px;font-weight:700;margin:0}
-select{font:600 16px Nunito,sans-serif;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+select{font:600 16px 'Be Vietnam Pro',system-ui,sans-serif;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
 .chat{display:flex;flex-direction:column;gap:10px;padding:8px 0 220px}
 .chat.done{padding-bottom:8px}
 .bub{max-width:88%;padding:12px 16px;border-radius:22px;font-size:17px}
@@ -157,31 +157,127 @@ select{font:600 16px Nunito,sans-serif;padding:8px 10px;border-radius:12px;borde
 @keyframes pulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,#e5484d 25%,transparent)}}
 .miclab{font-weight:700}
 .sp-form{display:flex;gap:8px}
-.sp-form input{flex:1;font:16px Nunito,sans-serif;padding:10px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.sp-form input{flex:1;font:16px 'Be Vietnam Pro',system-ui,sans-serif;padding:10px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
 @media(max-width:600px){.modes{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.mic.on{animation:none}}
 .foot{color:var(--muted);font-size:14px;padding:26px 0}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.blocks,.two{grid-template-columns:minmax(0,1fr)}.ring{width:190px;height:190px}}
 @media(max-width:420px){.stat .num{font-size:24px}.road .num{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.ring circle,.toast{transition:none}}
+
+/* ---- phong cách mới: nền xanh xám nhạt, thẻ trắng có bóng, điểm nhấn xanh dương ---- */
+html{background:var(--bg)}
+body{padding-bottom:84px;background:var(--bg);min-height:100%}
+.mini{background:var(--main);color:var(--acc)}
+.hello .ring .sub{font-size:13px;line-height:1.2;display:block;max-width:12ch;margin:0 auto}
+.hello .chip{white-space:normal}
+h1{font-size:clamp(26px,5vw,34px);font-weight:700;letter-spacing:-.02em}
+h2{font-size:21px;font-weight:700}
+h3{font-size:17px;font-weight:700}
+.panel,.qcard,.gcard,.lcard,.blk{box-shadow:var(--shadow)}
+.topbar{position:sticky;top:0;z-index:15;background:var(--card);box-shadow:0 1px 0 var(--line);padding-top:env(safe-area-inset-top,0px)}
+.tb{display:flex;align-items:center;gap:16px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-size:17px;white-space:nowrap}
+.brand .logo{width:34px;height:34px;flex:none}
+.tb .lang{margin-left:auto;background:var(--bg)}
+.tabs{position:static;display:flex;gap:2px;background:none;border:0;padding:0;margin-left:8px}
+.tabs button{flex-direction:row;min-height:44px;padding:8px 12px;border-radius:12px;font-size:15px;font-weight:600;color:var(--muted)}
+.tabs button svg{width:20px;height:20px}
+.tabs button.on{color:var(--acc);background:var(--main)}
+@media(max-width:899px){
+ .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);box-shadow:0 -1px 0 var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:16}
+ .tabs button{flex-direction:column;gap:2px;font-size:11.5px;min-height:60px;padding:6px 0;border-radius:0}
+ .tabs button.on{background:none}
+ .tabs button svg{width:22px;height:22px}
+}
+section{padding:22px 0 4px}
+.hello{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--card);border-radius:20px;padding:20px;margin-top:20px;box-shadow:var(--shadow)}
+.hello .chip{background:var(--main);color:var(--acc);margin-top:12px;font-size:14px}
+.mini-stats{display:flex;gap:22px;margin-top:14px}
+.mini-stats .num{font-size:26px;font-weight:700;display:block;line-height:1.1}
+.mini-stats span span{font-size:13px;color:var(--muted);font-weight:500}
+.hello .ringbox{box-shadow:none;padding:0;background:none}
+.hello .ring{width:150px;height:150px}
+.hello .ring .big{font-size:40px}
+.hello .msg{font-size:14px;max-width:20ch}
+.panel{border-radius:20px}
+.blocks{gap:14px}
+.blk{background:var(--card)!important;border-radius:18px;border:1px solid var(--line);padding:18px}
+.blk.done{border:2px solid var(--mintd)}
+.blk .hd{justify-content:flex-start}
+.blk .bt{flex:1}
+.bico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.bico svg{width:22px;height:22px}
+.c-speak .bico{background:var(--main);color:var(--acc)}.c-listen .bico{background:var(--sky);color:var(--skyd)}.c-vocab .bico{background:var(--mint);color:var(--mintd)}.c-read .bico{background:var(--sun);color:var(--sund)}
+.blk .min{font-size:14px;font-weight:600}
+.blk ul{font-size:15px;color:var(--ink)}
+.topic{background:var(--bg)}
+.done .check{background:var(--mintd);color:#fff}
+.check{border:2px solid var(--line)}
+button,.btn{font-weight:600;border-radius:12px;background:var(--acc);color:#fff}
+button.ghost,.btn.ghost{background:var(--main);color:var(--acc)}
+.mini{border-radius:10px}
+.lang button{border-radius:999px;background:none;color:var(--ink)}
+.lang button.on{background:var(--acc);color:#fff}
+.gcard{border:0;border-left:0;background:var(--card);border-radius:18px}
+.qcard{background:var(--card);border-radius:20px}
+.res .num.big{color:var(--acc)}
+.opts button{background:var(--bg);border-radius:14px;color:var(--ink)}
+.opts button.sel{border-color:var(--acc);background:var(--main)}
+.mode{background:var(--card);border:2px solid var(--line);box-shadow:var(--shadow)}
+.mode.sel{border-color:var(--acc);background:var(--main)}
+.bub.ai{background:var(--card);box-shadow:var(--shadow)}
+.bub.me{background:var(--acc);color:#fff}
+.mic{background:var(--acc);border-radius:50%}
+.timer{background:var(--ink);border-radius:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.timer button{border-radius:10px}
+.dock{bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:110px}
+.lcard b{font-size:15px;line-height:1.3}
+.lcard span{font-size:13px;color:var(--muted);font-weight:500}
+.lcard .lnum{font-size:12px;font-weight:700;color:var(--acc);background:var(--main);border-radius:999px;padding:2px 8px}
+.lcard.got{border-color:color-mix(in srgb,var(--mintd) 50%,var(--line))}
+.lcard .bar{width:100%;height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:auto}
+.lcard .bar i{display:block;height:100%;background:var(--mintd)}
+textarea{width:100%;font:16px/1.5 'Be Vietnam Pro',system-ui,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.dres{margin-top:12px;font-size:17px;line-height:1.8}
+.w-ok{color:var(--mintd);font-weight:600}.w-miss{color:#d6455d;font-weight:700;text-decoration:underline}.w-extra{color:var(--muted);text-decoration:line-through}
+.flash{text-align:center;padding:36px 20px}
+.fword{font-size:clamp(30px,8vw,42px);font-weight:700;margin:0 0 10px;letter-spacing:-.02em}
+.fmean{font-size:20px;font-weight:600;color:var(--acc);margin-top:18px}
+.fex{color:var(--muted);margin-top:8px}
+.quiz.wide{max-width:1080px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.rtext p{margin:0 0 12px;font-size:16.5px;line-height:1.7}
+.rq{padding:12px 0;border-bottom:1px solid var(--line)}
+.rq p{margin:0 0 8px}
+.tfrow{display:flex;gap:8px;flex-wrap:wrap}
+.tfb{background:var(--bg);color:var(--ink);min-height:40px;padding:6px 14px;border:2px solid transparent}
+.tfb.sel{border-color:var(--acc);background:var(--main)}
+.tfb.right{border-color:var(--mintd);background:var(--mint)}
+.tfb.bad{border-color:#d6455d}
+.gapin{font:16px 'Be Vietnam Pro',sans-serif;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:min(240px,100%)}
+.gapin.right{border-color:var(--mintd)}.gapin.bad{border-color:#d6455d}
+@media(max-width:760px){.rgrid{grid-template-columns:minmax(0,1fr)}.hello{grid-template-columns:minmax(0,1fr) auto;padding:16px}.hello .ring{width:118px;height:118px}.hello .ring .big{font-size:32px}.hello .ring .sub{font-size:11px}.hello .msg{display:none}.hello .ring .sub{display:none}.hello .ring{width:96px;height:96px}.hello .chip{font-size:13px;padding:6px 12px}}
 </style>
 </head>
 <body>
 <div class="toast" id="toast" role="status"></div>
 
+<header class="topbar"><div class="wrap tb"><div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--acc)"/><circle cx="20" cy="20" r="11" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4"/><path d="M20 9a11 11 0 0110.5 7.7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><b><span data-t="s41">Nga học IELTS</span></b></div><nav class="tabs" aria-label="Mục chính"><button type="button" class="on" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span data-t="s31"></span></button><button type="button" data-v="speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span data-t="s36"></span></button><button type="button" data-v="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg><span data-t="s37"></span></button><button type="button" data-v="read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h6a3 3 0 013 3v12a2 2 0 00-2-2H3zM21 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z"/></svg><span data-t="s38"></span></button><button type="button" data-v="vocab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 013 3v11"/></svg><span data-t="s39"></span></button><button type="button" data-v="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="s40"></span></button></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="vi">VI</button><button type="button" data-lang="en">EN</button></div></div></header>
 <main>
 <div class="view on" id="v-today">
-  <div class="band">
-    <div class="wrap">
-      <div class="top">
-        <div>
-          <h1 id="hello">Chào Nga</h1>
-          <p class="sub" id="today"></p>
-        </div>
-        <div class="tr"><span class="chip" id="countdown"></span><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="vi">VI</button><button type="button" data-lang="en">EN</button></div></div>
+  <div class="wrap">
+    <section class="hello">
+      <div class="hi">
+        <h1 id="hello">Chào Nga</h1>
+        <p class="sub" id="today"></p>
+        <span class="chip" id="countdown"></span>
+        <div class="mini-stats"><div><span class="num" id="streak">0</span><span><span data-t="s3">ngày liên tiếp</span></span></div><div><span class="num" id="hours">0</span><span><span data-t="s5">giờ đã học</span></span></div></div>
       </div>
-      <div class="hero">
-        <div class="panel ringbox">
+      <div class="panel ringbox">
           <div class="ring">
             <svg viewBox="0 0 120 120" aria-hidden="true">
               <circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="14"/>
@@ -191,27 +287,26 @@ select{font:600 16px Nunito,sans-serif;padding:8px 10px;border-radius:12px;borde
           </div>
           <p class="msg" id="msg"></p>
         </div>
-        <div class="panel">
-          <div class="gh"><h3><span data-t="s1">Khu vườn học tập</span></h3><span class="sub" style="font-size:14px"><span data-t="s2">Mỗi ô là một ngày, đến hết 31/3/2027</span></span></div>
-          <div class="stats">
-            <div class="stat"><span class="num" id="streak">0</span><span><span data-t="s3">ngày liên tiếp</span></span></div>
-            <div class="stat"><span class="num" id="best">0</span><span><span data-t="s4">chuỗi dài nhất</span></span></div>
-            <div class="stat"><span class="num" id="hours">0</span><span><span data-t="s5">giờ đã học</span></span></div>
-          </div>
-          <div class="garden" id="garden" aria-label="Lịch học từng ngày"></div>
-          <div class="legend"><span><b style="background:var(--line)"></b><span data-t="s6">Chưa học</span></span><span><b style="background:color-mix(in srgb,var(--acc) 30%,var(--card))"></b><span data-t="s7">Dưới 1 tiếng</span></span><span><b style="background:color-mix(in srgb,var(--acc) 60%,var(--card))"></b><span data-t="s8">1 tiếng trở lên</span></span><span><b style="background:var(--acc)"></b><span data-t="s9">Đủ 2 tiếng</span></span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="wrap">
+    </section>
     <section>
       <h2><span data-t="s10">Kế hoạch hôm nay</span></h2>
       <div id="gslot"></div>
       <div class="blocks" id="blocks"></div>
     </section>
-
+  </div>
+</div>
+<div class="view" id="v-me">
+  <div class="wrap">
+    <section><h2><span data-t="s40">Tiến độ</span></h2>
+      <div class="panel"><div class="gh"><h3><span data-t="s1">Khu vườn học tập</span></h3><span class="sub" style="font-size:14px"><span data-t="s2">Mỗi ô là một ngày, đến hết 31/3/2027</span></span></div>
+          <div class="stats">
+            
+            <div class="stat"><span class="num" id="best">0</span><span><span data-t="s4">chuỗi dài nhất</span></span></div>
+            
+          </div>
+          <div class="garden" id="garden" aria-label="Lịch học từng ngày"></div>
+          <div class="legend"><span><b style="background:var(--line)"></b><span data-t="s6">Chưa học</span></span><span><b style="background:color-mix(in srgb,var(--acc) 30%,var(--card))"></b><span data-t="s7">Dưới 1 tiếng</span></span><span><b style="background:color-mix(in srgb,var(--acc) 60%,var(--card))"></b><span data-t="s8">1 tiếng trở lên</span></span><span><b style="background:var(--acc)"></b><span data-t="s9">Đủ 2 tiếng</span></span></div></div>
+    </section>
     <section class="two">
       <div class="panel">
         <h3><span data-t="s11">Lộ trình tới 6.5</span></h3>
@@ -234,12 +329,11 @@ select{font:600 16px Nunito,sans-serif;padding:8px 10px;border-radius:12px;borde
     <p class="foot"><span data-t="s19">Dữ liệu học được lưu ngay trên trình duyệt của máy bạn đang dùng.</span></p>
   </div>
 </div>
-
 <div class="view" id="v-test"><div class="wrap quiz" id="quiz"></div></div>
 <div class="view" id="v-speak"><div class="wrap quiz"><div id="speakRoot"></div></div></div>
-<div class="view" id="v-vocab"><div class="wrap soon"><div class="panel"><h2><span data-t="s23">Từ vựng</span></h2><p><span data-t="s24">Flashcard từ vựng IELTS, ôn lại đúng lúc bạn sắp quên. Từ mới gặp khi nói với AI cũng tự vào đây.</span></p><p class="note"><span data-t="s29">Phần này sẽ làm ở bước 3.</span></p></div></div></div>
-<div class="view" id="v-listen"><div class="wrap soon"><div class="panel"><h2><span data-t="s25">Luyện nghe</span></h2><p><span data-t="s26">Nghe và chép chính tả, từ câu ngắn đến đoạn dài, có chấm điểm từng từ.</span></p><p class="note"><span data-t="s29">Phần này sẽ làm ở bước 3.</span></p></div></div></div>
-<div class="view" id="v-me"><div class="wrap soon"><div class="panel"><h2><span data-t="s27">Tiến độ</span></h2><p><span data-t="s28">Bài test nhỏ hằng tuần và biểu đồ band điểm của bạn theo thời gian.</span></p><p class="note"><span data-t="s30">Phần này sẽ làm ở bước 4.</span></p></div></div></div>
+<div class="view" id="v-listen"><div class="wrap quiz"><div id="listenRoot"></div></div></div>
+<div class="view" id="v-read"><div class="wrap quiz wide"><div id="readRoot"></div></div></div>
+<div class="view" id="v-vocab"><div class="wrap quiz"><div id="vocabRoot"></div></div></div>
 </main>
 
 <div class="timer" id="timer" aria-live="polite">
@@ -249,22 +343,17 @@ select{font:600 16px Nunito,sans-serif;padding:8px 10px;border-radius:12px;borde
   <button type="button" id="tDone">Xong</button>
 </div>
 
-<nav class="tabs" aria-label="Mục chính">
-  <button type="button" class="on" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span data-t="s31">Hôm nay</span></button>
-  <button type="button" data-v="speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span data-t="s32">Luyện nói</span></button>
-  <button type="button" data-v="vocab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 013 3v11"/></svg><span data-t="s33">Từ vựng</span></button>
-  <button type="button" data-v="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg><span data-t="s34">Luyện nghe</span></button>
-  <button type="button" data-v="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="s35">Tiến độ</span></button>
-</nav>
+
+
 
 <script>
 {
 const START='2026-12-08',END='2027-03-31',KEY='nga-ielts-v1';
 const BLOCKS=[
- {id:'speak',min:40,c:'c-speak',name:{vi:'Nói',en:'Speaking'},tasks:{vi:['Luyện phát âm 10 phút: nghe và nhại lại (shadowing) một đoạn audio ngắn','Trả lời 3 câu hỏi chủ đề hôm nay, mỗi câu 30 đến 60 giây','Ghi âm, nghe lại và nói lại lần 2 tốt hơn'],en:['10 minutes of pronunciation: shadow a short audio clip',"Answer today's 3 topic questions, 30 to 60 seconds each",'Record yourself, listen back and say it again better']}},
- {id:'listen',min:30,c:'c-listen',name:{vi:'Nghe',en:'Listening'},tasks:{vi:['Nghe và chép chính tả một bài ngắn (6 Minute English hoặc bài Dictation dễ trên DOL)','Đọc lại lời thoại, đánh dấu chỗ nghe sai và chỗ đoán bừa','Ghi 5 từ mới vào sổ từ vựng'],en:['Listen and write down a short audio (6 Minute English or an easy DOL dictation)','Read the transcript, mark what you misheard or guessed','Add 5 new words to your vocabulary notebook']},link:{vi:'Mở 6 Minute English',en:'Open 6 Minute English',url:'https://www.bbc.co.uk/learningenglish/english/features/6-minute-english'},link2:{vi:'Mở DOL Academy',en:'Open DOL Academy',url:'https://dolacademy.vn/'}},
- {id:'vocab',min:25,c:'c-vocab',name:{vi:'Từ vựng',en:'Vocabulary'},tasks:{vi:['Học 10 từ mới về chủ đề hôm nay','Đặt mỗi từ vào một câu nói về chính bạn'],en:["Learn 10 new words about today's topic",'Use each word in a sentence about yourself']}},
- {id:'read',min:25,c:'c-read',name:{vi:'Đọc và viết',en:'Reading and writing'},tasks:{vi:['Đọc một bài Reading ngắn và làm câu hỏi của một dạng bài','Rút bảng từ đồng nghĩa giữa câu hỏi và bài đọc','Viết 5 câu về chủ đề hôm nay, dùng từ mới vừa học'],en:['Read one short Reading text and answer one question type','List the synonyms between the questions and the text',"Write 5 sentences on today's topic using your new words"]}}
+ {id:'speak',min:40,c:'c-speak',go:'speak',name:{vi:'Nói',en:'Speaking'},tasks:{vi:['Luyện nói với AI trong tab Nói (Trò chuyện hoặc Part 1)','Trả lời 3 câu hỏi chủ đề hôm nay, mỗi câu 30 đến 60 giây','Nghe câu hay hơn AI gợi ý rồi nói theo'],en:['Practise with the AI in the Speaking tab (Easy chat or Part 1)',"Answer today's 3 topic questions, 30 to 60 seconds each",'Listen to the better version the AI suggests and repeat it']}},
+ {id:'listen',min:30,c:'c-listen',go:'listen',name:{vi:'Nghe',en:'Listening'},tasks:{vi:['Làm 1 bài chép chính tả trong tab Nghe','Nghe lại những câu sai 2 lần, nhìn chữ rồi không nhìn'],en:['Do one dictation in the Listening tab','Replay the sentences you missed twice, with and without the text']}},
+ {id:'vocab',min:25,c:'c-vocab',go:'vocab',name:{vi:'Từ vựng',en:'Vocabulary'},tasks:{vi:['Ôn các từ đến hạn trong tab Từ vựng','Học thêm 1 bộ từ, đặt mỗi từ vào một câu về bạn'],en:['Review the words due in the Vocabulary tab','Learn one more set and use each word in a sentence about you']}},
+ {id:'read',min:25,c:'c-read',go:'read',name:{vi:'Đọc và viết',en:'Reading and writing'},tasks:{vi:['Làm 1 bài trong tab Đọc','Rút từ đồng nghĩa giữa câu hỏi và bài đọc','Viết 5 câu về chủ đề hôm nay, dùng từ mới vừa học'],en:['Do one text in the Reading tab','List the synonyms between the questions and the text',"Write 5 sentences on today's topic using your new words"]}}
 ];
 const TOPICS=[
  ['Hometown',['Where is your hometown?','What do you like most about it?','Has it changed much in recent years?']],
@@ -283,7 +372,7 @@ const T={
   badges:['3 ngày liền','1 tuần','2 tuần','30 ngày','60 ngày','100 ngày','Ngày trọn 2 tiếng'],
   days:['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'],
   hello:['Chào buổi sáng','Chào buổi trưa','Chào buổi chiều','Chào buổi tối'],
-  left:n=>'Còn '+n+' ngày tới mục tiêu 6.5',over:'Đã tới mốc tháng 4',min:'phút',topic:'Chủ đề hôm nay: ',done:'Đã xong, giỏi lắm!',start:'Bắt đầu bấm giờ',mark:'Đánh dấu xong ',
+  left:n=>'Còn '+n+' ngày tới mục tiêu 6.5',over:'Đã tới mốc tháng 4',min:'phút',topic:'Chủ đề hôm nay: ',done:'Đã xong, giỏi lắm!',start:'Bấm giờ',open:'Vào bài',mark:'Đánh dấu xong ',
   road:['Hôm nay','31/1: chốt ngày thi','Mục tiêu'],testShort:'Test',full:'Trọn 2 tiếng hôm nay, bạn tuyệt lắm!',blk:(n,m)=>'Xong khối '+n+', thêm '+m+' phút!',
   studying:'Đang học: ',pause:'Tạm dừng',resume:'Tiếp tục',finish:'Xong',on:t=>'Đã bật nhắc nhở lúc '+t+' mỗi ngày.',onT:'Đã bật nhắc nhở',
   noNotif:'Ở bản xem thử này chưa gửi được thông báo. Khi cài app lên điện thoại, nhắc nhở sẽ chạy. Trong lúc chờ, bạn bấm "Thêm vào Google Calendar" nhé.',
@@ -293,7 +382,7 @@ const T={
   badges:['3 days in a row','1 week','2 weeks','30 days','60 days','100 days','Full 2-hour day'],
   days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
   hello:['Good morning','Good afternoon','Good afternoon','Good evening'],
-  left:n=>n+' days to your 6.5 goal',over:'April milestone reached',min:'min',topic:"Today's topic: ",done:'Done, well done!',start:'Start timer',mark:'Mark done: ',
+  left:n=>n+' days to your 6.5 goal',over:'April milestone reached',min:'min',topic:"Today's topic: ",done:'Done, well done!',start:'Timer',open:'Open lesson',mark:'Mark done: ',
   road:['Today','31 Jan: pick exam date','Goal'],testShort:'Test',full:'Full 2 hours today, you are amazing!',blk:(n,m)=>n+' done, +'+m+' minutes!',
   studying:'Studying: ',pause:'Pause',resume:'Resume',finish:'Done',on:t=>'Reminder set for '+t+' every day.',onT:'Reminder on',
   noNotif:'This preview cannot send notifications yet. Once the app is installed on your phone, reminders will work. Meanwhile, use "Add to Google Calendar".',
@@ -363,7 +452,7 @@ function quizAct(k){
     S.grammar={score,weak,ans:Q.a.slice(),date:ymd(new Date())};Q.done=true;save();render();showView('test');quizUI();
   }
 }
-const STAT_VI={"s0": "/ 120 phút hôm nay", "s1": "Khu vườn học tập", "s2": "Mỗi ô là một ngày, đến hết 31/3/2027", "s3": "ngày liên tiếp", "s4": "chuỗi dài nhất", "s5": "giờ đã học", "s6": "Chưa học", "s7": "Dưới 1 tiếng", "s8": "1 tiếng trở lên", "s9": "Đủ 2 tiếng", "s10": "Kế hoạch hôm nay", "s11": "Lộ trình tới 6.5", "s12": "Cuối tháng 1 làm bài test để xem tốc độ tiến bộ, rồi mới chốt ngày thi.", "s13": "Nhắc học mỗi ngày", "s14": "Chọn giờ bạn thường rảnh. App sẽ nhắc bạn vào giờ này.", "s15": "Giờ học", "s16": "Bật nhắc nhở", "s17": "Thêm vào Google Calendar", "s18": "Thông báo trên điện thoại hoạt động khi app được cài vào màn hình chính. Lịch Google thì dùng được ngay.", "s19": "Dữ liệu học được lưu ngay trên trình duyệt của máy bạn đang dùng.", "s20": "Luyện nói với AI", "s21": "Bạn nói bằng giọng, AI trả lời như bạn bè hoặc giám khảo Speaking Part 1, 2, 3, rồi chỉ ra lỗi và gợi ý câu hay hơn.", "s22": "Phần này đang được làm ở bước 2.", "s23": "Từ vựng", "s24": "Flashcard từ vựng IELTS, ôn lại đúng lúc bạn sắp quên. Từ mới gặp khi nói với AI cũng tự vào đây.", "s25": "Luyện nghe", "s26": "Nghe và chép chính tả, từ câu ngắn đến đoạn dài, có chấm điểm từng từ.", "s27": "Tiến độ", "s28": "Bài test nhỏ hằng tuần và biểu đồ band điểm của bạn theo thời gian.", "s29": "Phần này sẽ làm ở bước 3.", "s30": "Phần này sẽ làm ở bước 4.", "s31": "Hôm nay", "s32": "Luyện nói", "s33": "Từ vựng", "s34": "Luyện nghe", "s35": "Tiến độ"},STAT_EN={"s0": "/ 120 minutes today", "s1": "Study garden", "s2": "One square per day, until 31 March 2027", "s3": "days in a row", "s4": "longest streak", "s5": "hours studied", "s6": "No study", "s7": "Under 1 hour", "s8": "1 hour or more", "s9": "Full 2 hours", "s10": "Today's plan", "s11": "Road to 6.5", "s12": "At the end of January you take a test to see your pace, then pick your exam date.", "s13": "Daily reminder", "s14": "Pick a time you are usually free. The app will remind you then.", "s15": "Study time", "s16": "Turn on reminder", "s17": "Add to Google Calendar", "s18": "Phone notifications work once the app is added to your home screen. Google Calendar works right away.", "s19": "Your study data is saved in the browser on this device.", "s20": "Speaking with AI", "s21": "You speak out loud and the AI answers like a friend or a Speaking Part 1, 2, 3 examiner, then points out mistakes and suggests better sentences.", "s22": "This part is being built in step 2.", "s23": "Vocabulary", "s24": "IELTS vocabulary flashcards, reviewed just before you forget. New words from AI chats are added here too.", "s25": "Listening", "s26": "Listen and write what you hear, from short sentences to long passages, scored word by word.", "s27": "Progress", "s28": "A small weekly test and a chart of your band score over time.", "s29": "This part comes in step 3.", "s30": "This part comes in step 4.", "s31": "Today", "s32": "Speaking", "s33": "Vocabulary", "s34": "Listening", "s35": "Progress"};
+const STAT_VI={"s36": "Nói", "s37": "Nghe", "s38": "Đọc", "s39": "Từ vựng", "s40": "Tiến độ", "s41": "Nga học IELTS","s0": "/ 120 phút hôm nay", "s1": "Khu vườn học tập", "s2": "Mỗi ô là một ngày, đến hết 31/3/2027", "s3": "ngày liên tiếp", "s4": "chuỗi dài nhất", "s5": "giờ đã học", "s6": "Chưa học", "s7": "Dưới 1 tiếng", "s8": "1 tiếng trở lên", "s9": "Đủ 2 tiếng", "s10": "Kế hoạch hôm nay", "s11": "Lộ trình tới 6.5", "s12": "Cuối tháng 1 làm bài test để xem tốc độ tiến bộ, rồi mới chốt ngày thi.", "s13": "Nhắc học mỗi ngày", "s14": "Chọn giờ bạn thường rảnh. App sẽ nhắc bạn vào giờ này.", "s15": "Giờ học", "s16": "Bật nhắc nhở", "s17": "Thêm vào Google Calendar", "s18": "Thông báo trên điện thoại hoạt động khi app được cài vào màn hình chính. Lịch Google thì dùng được ngay.", "s19": "Dữ liệu học được lưu ngay trên trình duyệt của máy bạn đang dùng.", "s20": "Luyện nói với AI", "s21": "Bạn nói bằng giọng, AI trả lời như bạn bè hoặc giám khảo Speaking Part 1, 2, 3, rồi chỉ ra lỗi và gợi ý câu hay hơn.", "s22": "Phần này đang được làm ở bước 2.", "s23": "Từ vựng", "s24": "Flashcard từ vựng IELTS, ôn lại đúng lúc bạn sắp quên. Từ mới gặp khi nói với AI cũng tự vào đây.", "s25": "Luyện nghe", "s26": "Nghe và chép chính tả, từ câu ngắn đến đoạn dài, có chấm điểm từng từ.", "s27": "Tiến độ", "s28": "Bài test nhỏ hằng tuần và biểu đồ band điểm của bạn theo thời gian.", "s29": "Phần này sẽ làm ở bước 3.", "s30": "Phần này sẽ làm ở bước 4.", "s31": "Hôm nay", "s32": "Luyện nói", "s33": "Từ vựng", "s34": "Luyện nghe", "s35": "Tiến độ"},STAT_EN={"s36": "Speaking", "s37": "Listening", "s38": "Reading", "s39": "Vocabulary", "s40": "Progress", "s41": "Nga's IELTS","s0": "/ 120 minutes today", "s1": "Study garden", "s2": "One square per day, until 31 March 2027", "s3": "days in a row", "s4": "longest streak", "s5": "hours studied", "s6": "No study", "s7": "Under 1 hour", "s8": "1 hour or more", "s9": "Full 2 hours", "s10": "Today's plan", "s11": "Road to 6.5", "s12": "At the end of January you take a test to see your pace, then pick your exam date.", "s13": "Daily reminder", "s14": "Pick a time you are usually free. The app will remind you then.", "s15": "Study time", "s16": "Turn on reminder", "s17": "Add to Google Calendar", "s18": "Phone notifications work once the app is added to your home screen. Google Calendar works right away.", "s19": "Your study data is saved in the browser on this device.", "s20": "Speaking with AI", "s21": "You speak out loud and the AI answers like a friend or a Speaking Part 1, 2, 3 examiner, then points out mistakes and suggests better sentences.", "s22": "This part is being built in step 2.", "s23": "Vocabulary", "s24": "IELTS vocabulary flashcards, reviewed just before you forget. New words from AI chats are added here too.", "s25": "Listening", "s26": "Listen and write what you hear, from short sentences to long passages, scored word by word.", "s27": "Progress", "s28": "A small weekly test and a chart of your band score over time.", "s29": "This part comes in step 3.", "s30": "This part comes in step 4.", "s31": "Today", "s32": "Speaking", "s33": "Vocabulary", "s34": "Listening", "s35": "Progress"};
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -426,12 +515,12 @@ function render(){
   $('blocks').innerHTML=BLOCKS.map(b=>{
     const on=!!dd[b.id];
     return '<article class="blk '+b.c+(on?' done':'')+'">'+
-      '<div class="hd"><div><h3>'+b.name[S.lang]+'</h3><span class="min acc">'+b.min+' '+t.min+'</span></div>'+
+      '<div class="hd"><span class="bico">'+(document.querySelector('[data-v="'+b.go+'"] svg')||{outerHTML:''}).outerHTML+'</span><div class="bt"><h3>'+b.name[S.lang]+'</h3><span class="min acc">'+b.min+' '+t.min+'</span></div>'+
       '<button type="button" class="check" data-check="'+b.id+'" aria-pressed="'+on+'" aria-label="'+t.mark+b.name[S.lang]+'">'+(on?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>':'')+'</button></div>'+
       (b.id==='speak'?'<div class="topic"><b>'+t.topic+topic[0]+'</b>'+topic[1].join('<br>')+'</div>':'')+
       '<ul>'+(b.id==='read'&&S.grammar&&S.grammar.score<15?[t.gTask(GT[S.grammar.weak[0]||'tense'][S.lang])]:[]).concat(b.tasks[S.lang]).map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
       '<div class="row">'+(on?'<span class="min">'+t.done+'</span>':'<button type="button" data-start="'+b.id+'">'+t.start+'</button>')+
-      [b.link,b.link2].filter(Boolean).map(l=>'<a class="btn ghost" href="'+l.url+'" target="_blank" rel="noopener">'+l[S.lang]+'</a>').join('')+'</div></article>';
+      '<button type="button" class="ghost" data-v="'+b.go+'">'+t.open+'</button>'+'</div></article>';
   }).join('');
 
   const road=['3.0',t.testShort,'6.5'].map((x,i)=>[x,t.road[i]]);
@@ -513,6 +602,8 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hos
 }
 </script>
 <script src="speak.js"></script>
+<script src="lessons-data.js"></script>
+<script src="lessons.js"></script>
 <script src="sync.js"></script>
 </body>
 </html>

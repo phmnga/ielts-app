@@ -205,6 +205,7 @@ document.addEventListener('click',e=>{
   else if(k==='key'){C.editKey=!C.editKey;C.status='';draw()}
   else if(k==='prep'){C.prep=60;clearInterval(prepT);prepT=setInterval(()=>{C.prep--;if(C.prep<=0){clearInterval(prepT);C.prep=0;micToggle()}draw(true)},1000);draw(true)}
 });
+A.gem=gem;A.speakText=speak;
 A.onRender=()=>{if(!C.recOn&&!C.busy)draw(true)};
 draw();
 })();
