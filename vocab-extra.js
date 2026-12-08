@@ -22,7 +22,10 @@ async function one(w){
   return pend[w];
 }
 /* cụm từ: tra từng từ rồi ghép */
+const LOC={};Object.entries(window.IPA_DATA||{}).forEach(([k,v])=>{LOC[k.toLowerCase()]=v});
 async function ipa(text){
+  const k0=String(text||'').toLowerCase().trim();
+  if(LOC[k0]){const a=k0.includes(' ')?{a:''}:await one(k0).catch(()=>({a:''}));return {i:LOC[k0],a:a.a||''}}
   const t=String(text||'').toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z' -]/g,' ').trim();if(!t)return {i:'',a:''};
   const parts=t.split(/\s+/).filter(Boolean).slice(0,5);
   if(parts.length===1)return one(parts[0]);

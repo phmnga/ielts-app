@@ -71,6 +71,20 @@ document.addEventListener('click',e=>{
   e.preventDefault();e.stopPropagation();
   if(b.dataset.photo)showPhoto(b.dataset.photo,false);else showPhoto(b.dataset.photonext,true);
 },true);
+/* Danh sách từ của một bộ: hình, từ, phiên âm, nghĩa, câu ví dụ */
+function wordList(id){
+  let el=document.getElementById('wlModal');if(!el){el=document.createElement('div');el.id='wlModal';el.className='tipmodal';document.body.appendChild(el)}
+  if(!id){el.classList.remove('on');el.innerHTML='';document.body.style.overflow='';return}
+  const d=(window.LESSONS&&LESSONS.vocab||[]).find(x=>x.id===id);if(!d)return;const en=A.S.lang==='en';
+  el.innerHTML='<div class="tipbox"><div class="sp-head"><h2>'+A.deckEmo(id)+' '+esc(en?d.topic:d.vi)+'</h2><button type="button" class="ghost mini" data-wlx="1">'+(en?'Close':'Đóng')+'</button></div><div class="wlist2">'+
+   d.words.map(w=>'<div class="wlrow"><span class="wlemo">'+esc(known(w[0]))+'</span><div><div class="wlw"><b>'+esc(w[0])+'</b> '+(A.ipaHTML?A.ipaHTML(w[0]):'')+'</div><div>'+esc(w[1])+'</div>'+(w[2]?'<div class="note">'+esc(w[2])+'</div>':'')+'</div></div>').join('')+'</div></div>';
+  el.classList.add('on');el.scrollTop=0;document.body.style.overflow='hidden';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-wl],[data-wlx]');
+  if(!b){if(e.target.id==='wlModal')wordList(null);return}
+  if(b.dataset.wl)wordList(b.dataset.wl);else wordList(null);
+});
 new MutationObserver(()=>{if(document.querySelector('.vpic[data-emo]:empty'))fill()}).observe(document.body,{childList:true,subtree:true});
 const prev=A.onRender;A.onRender=()=>{if(prev)prev();fill()};
 })();
