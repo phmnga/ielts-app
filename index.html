@@ -238,6 +238,23 @@ button.ghost,.btn.ghost{background:var(--main);color:var(--acc)}
 @media (prefers-color-scheme:dark){.hero .htxt b{color:var(--ink)}.hero .htxt span{color:var(--muted)}}
 .hero .hart{flex:none;width:130px}.hero .hart svg{width:100%;height:auto;display:block}
 @media (max-width:520px){.hero .hart{width:96px}.hero .htxt b{font-size:19px}.hero .htxt span{font-size:13px}}
+.vpicRow{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px}
+.vpic{font-size:52px;line-height:1.1;min-height:57px}.vpic.empty{display:none}
+.vphoto img{display:block;max-width:100%;max-height:220px;margin:8px auto 4px;border-radius:12px;object-fit:contain}
+.vphotoBar{display:flex;justify-content:center;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.demo{font-size:28px;line-height:1}
+#shadowBox .gtabs{margin:10px 0 14px}
+.shRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.shLab{font-size:13px;color:var(--muted);font-weight:600;margin-left:4px}
+.chipb{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;min-height:0}
+.chipb.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.shStatus{margin-top:12px;padding:10px 14px;border-radius:14px;background:var(--main);font-weight:700}
+.shStatus.turn{background:var(--sun);color:var(--sund)}.shStatus.play{background:var(--sky);color:var(--skyd)}
+.shWrap .vframe{border-radius:16px;overflow:hidden}.shWrap .vframe>*{width:100%;height:100%;display:block}
+.shSent{font-size:20px;line-height:1.5;font-weight:600;margin:10px 0}
+.okw{color:var(--mintd)}.badw{color:#d33;text-decoration:underline wavy}
+.shPanel select{margin-left:6px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.shPanel audio,.shWrap audio{width:100%}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .vcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .vcard.seen{opacity:.92}
@@ -663,12 +680,14 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hos
 <script src="lessons-data.js"></script>
 <script src="vocab-more.js"></script>
 <script src="vocab-extra.js"></script>
+<script src="vocab-pics.js"></script>
 <script src="lessons.js"></script>
 <script src="vocab-test.js"></script>
 <script src="listen-ielts.js"></script>
 <script src="write.js"></script>
 <script src="tips.js"></script>
 <script src="media.js"></script>
+<script src="shadow.js"></script>
 <script src="grammar-data.js"></script>
 <script src="grammar.js"></script>
 <script src="sync.js"></script>
