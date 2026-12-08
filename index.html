@@ -230,6 +230,7 @@ select{font:600 16px Nunito,sans-serif;padding:8px 10px;border-radius:12px;borde
         <p class="note" id="remindNote"><span data-t="s18">Thông báo trên điện thoại hoạt động khi app được cài vào màn hình chính. Lịch Google thì dùng được ngay.</span></p>
       </div>
     </section>
+    <div class="panel" id="syncBox" hidden style="margin-top:16px"></div>
     <p class="foot"><span data-t="s19">Dữ liệu học được lưu ngay trên trình duyệt của máy bạn đang dùng.</span></p>
   </div>
 </div>
@@ -372,7 +373,8 @@ const dayDiff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 
 let S={days:{},remind:'20:00',timer:null,bestStreak:0,lang:'vi',note:''};
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{saveLocal();if(window.APP&&APP.onSave)APP.onSave()};
 
 const L=()=>T[S.lang]||T.vi;
 function applyLang(){const D=S.lang==='en'?STAT_EN:STAT_VI;document.documentElement.lang=S.lang;document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=D[el.dataset.t]||el.textContent});document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===S.lang);b.setAttribute('aria-pressed',b.dataset.lang===S.lang)});$('tDone').textContent=L().finish}
@@ -504,12 +506,13 @@ $('remindForm').addEventListener('submit',async e=>{
   }catch(err){S.note='no';save();render()}
 });
 
-window.APP={S,save,L,ymd,setDone,toast,topic:()=>TOPICS[((dayDiff(START,ymd(new Date()))%TOPICS.length)+TOPICS.length)%TOPICS.length],onRender:null};
+window.APP={S,save,saveLocal,render:()=>{render();timerUI()},L,ymd,setDone,toast,topic:()=>TOPICS[((dayDiff(START,ymd(new Date()))%TOPICS.length)+TOPICS.length)%TOPICS.length],onRender:null};
 render();timerUI();
 setInterval(()=>{if(!S.timer)render()},60000);
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
 <script src="speak.js"></script>
+<script src="sync.js"></script>
 </body>
 </html>
