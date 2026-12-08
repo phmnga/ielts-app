@@ -29,7 +29,7 @@ function merge(L,R){
   out.bestStreak=Math.max(L.bestStreak||0,R.bestStreak||0);
   ['remind','lang','note'].forEach(k=>{out[k]=newer[k]!==undefined?newer[k]:(L[k]!==undefined?L[k]:R[k])});
   out.ai=(L.ai&&L.ai.key)?(newer===R&&R.ai&&R.ai.key?R.ai:L.ai):(R.ai||L.ai||{key:'',model:''});
-  const la=L.lessons||{},lb=R.lessons||{};out.lessons={d:{},r:{},aiD:uniq(la.aiD,lb.aiD,x=>x.id),aiR:uniq(la.aiR,lb.aiR,x=>x.id),wrong:((newer===R?lb.wrong:la.wrong)||la.wrong||lb.wrong||[])};['d','r'].forEach(k=>{const A2=la[k]||{},B2=lb[k]||{};new Set([...Object.keys(A2),...Object.keys(B2)]).forEach(id=>{const a=A2[id],b=B2[id];out.lessons[k][id]=!a?b:!b?a:((a.best||a.score||0)>=(b.best||b.score||0)?a:b)})});
+  const la=L.lessons||{},lb=R.lessons||{};out.lessons={d:{},r:{},aiD:uniq(la.aiD,lb.aiD,x=>x.id),aiR:uniq(la.aiR,lb.aiR,x=>x.id),wrong:((newer===R?lb.wrong:la.wrong)||la.wrong||lb.wrong||[])};out.lessons.aiLi=uniq(la.aiLi,lb.aiLi,x=>x.id).slice(-30);out.lessons.li={};[la.li,lb.li].forEach(o=>Object.entries(o||{}).forEach(([id,v])=>{const c=out.lessons.li[id];if(!c||((v&&v.best)||0)>((c&&c.best)||0))out.lessons.li[id]=v}));['d','r'].forEach(k=>{const A2=la[k]||{},B2=lb[k]||{};new Set([...Object.keys(A2),...Object.keys(B2)]).forEach(id=>{const a=A2[id],b=B2[id];out.lessons[k][id]=!a?b:!b?a:((a.best||a.score||0)>=(b.best||b.score||0)?a:b)})});
   out.updated=Math.max(L.updated||0,R.updated||0);
   return out;
 }

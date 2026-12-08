@@ -38,6 +38,38 @@ const TX={vi:{head:'Nghe dạng IELTS',headD:'Bài nghe giống đề thi thật
 const t=()=>TX[A.S.lang==='en'?'en':'vi'];
 const LS=()=>{const l=A.S.lessons=A.S.lessons||{};l.li=l.li||{};return l.li};
 let X=null;
+const AIL=()=>{const l=A.S.lessons=A.S.lessons||{};l.aiLi=l.aiLi||[];return l.aiLi};
+const ALL=()=>LT.concat(AIL());
+let GEN={part:1,busy:false,msg:''};
+const AITX={vi:{h:'🤖 AI tạo bài nghe mới',d:'Làm hết bài có sẵn? Chọn Part rồi bấm tạo, AI viết bài nghe mới giống đề thi.',go:'Tạo bài',busy:'AI đang viết bài nghe… (10–20 giây)',need:'Cần API key Gemini ở tab Nói để AI tạo bài.',fail:'Chưa tạo được, thử lại sau 1 phút.'},
+ en:{h:'🤖 New AI listening',d:'Finished the lessons? Pick a Part and the AI writes a new exam-style listening.',go:'Create',busy:'AI is writing… (10–20 s)',need:'Add your Gemini key in the Speaking tab first.',fail:'Could not create it, try again in a minute.'}};
+const at=()=>AITX[A.S.lang==='en'?'en':'vi'];
+function aiBox(){const x=at();
+  return '<div class="panel" style="margin-bottom:14px"><b>'+x.h+'</b><p class="note" style="margin:4px 0 8px">'+x.d+'</p><div class="shRow">'+[1,2,3,4].map(p=>'<button type="button" class="chipb'+(GEN.part===p?' on':'')+'" data-lix="aip'+p+'">Part '+p+'</button>').join('')+'<button type="button" data-lix="aigen"'+(GEN.busy?' disabled':'')+'>'+x.go+'</button></div>'+(GEN.busy?'<p class="sp-status">'+x.busy+'</p>':'')+(GEN.msg?'<p class="sp-status">'+esc(GEN.msg)+'</p>':'')+'</div>'}
+async function aiGen(){
+  const x=at(),P=GEN.part;GEN.msg='';
+  if(!A.gem||!A.S.ai||!A.S.ai.key){GEN.msg=x.need;draw();return}
+  GEN.busy=true;draw();
+  const spec={1:'Part 1: a phone conversation between a man (M) and a woman (W) about an everyday booking or registration. 12 to 14 short lines. 6 or 7 form-completion questions of type "gap". Include one spelled name and one number. The speaker corrects one detail once (e.g. "sorry, I mean...").',
+   2:'Part 2: one speaker (M or W) giving information to a group (a tour, an event, a facility). 7 to 9 lines. 5 multiple-choice questions of type "mc" with 3 options; use paraphrase so options do not copy the exact words.',
+   3:'Part 3: two students (M and W) discussing a study task; they change their mind at least once. 10 to 12 lines. 4 or 5 questions of type "mc" with 3 options, testing the final decision.',
+   4:'Part 4: a short lecture by one speaker on an academic topic. 7 to 9 lines. 6 or 7 note-completion questions of type "gap" with ONE WORD ONLY answers.'}[P];
+  const sys='You write original IELTS Listening practice for a Vietnamese learner (about band 4.5 to 5.5). '+spec+' Use natural but clear English. Gap questions look like ["gap","Label: ___",["answer","other accepted form"]] and every answer must appear word for word in the lines (lowercase in the list). MC questions look like ["mc","question",["A text","B text","C text"],correctIndex0to2]. Respond ONLY with JSON: {"title": string, "vi": Vietnamese title, "type": "Form completion"|"Note completion"|"Multiple choice", "intro": one-sentence task instruction, "lines": [["M"|"W", text], ...], "q": [...]}. Do not copy any published test.';
+  try{
+    const raw=await A.gem([{role:'user',parts:[{text:'Create a new Part '+P+' now. Topic idea seed: '+Date.now()}]}],sys);
+    const j=JSON.parse((String(raw).match(/\{[\s\S]*\}/)||[raw])[0]);
+    const lines=(j.lines||[]).filter(l=>Array.isArray(l)&&l[1]).map(l=>[/^w/i.test(l[0])?'W':'M',String(l[1])]);
+    const all=lines.map(l=>l[1]).join(' ').toLowerCase();
+    const q=(j.q||[]).filter(z=>Array.isArray(z)&&(z[0]==='gap'?String(z[1]).includes('___')&&Array.isArray(z[2])&&z[2].some(a=>all.includes(String(a).toLowerCase())):z[0]==='mc'&&Array.isArray(z[2])&&z[2].length>=2&&Number.isInteger(z[3])&&z[3]>=0&&z[3]<z[2].length))
+      .map(z=>z[0]==='gap'?['gap',String(z[1]),z[2].map(a=>String(a).toLowerCase())]:['mc',String(z[1]),z[2].map(String),z[3]]);
+    if(lines.length<5||q.length<3)throw new Error('BAD');
+    const L={id:'ai-li-'+Date.now(),part:P,lv:P===1?1:P===2?2:3,ai:1,title:String(j.title||'AI listening'),vi:'🤖 '+String(j.vi||j.title||'Bài nghe AI'),type:String(j.type||(P===2||P===3?'Multiple choice':'Note completion')),intro:String(j.intro||''),lines,q};
+    AIL().push(L);if(AIL().length>30)AIL().splice(0,AIL().length-30);A.save();
+    GEN.busy=false;X={id:L.id,a:{},sub:false,plays:0,rate:0.85,playing:false};draw();window.scrollTo(0,0);return;
+  }catch(e){GEN.msg=x.fail}
+  GEN.busy=false;draw();
+}
+
 const norm=s=>String(s).toLowerCase().replace(/[£$,]/g,'').replace(/\s+/g,' ').trim().replace(/^(a|an|the) /,'');
 const digits=s=>norm(s).replace(/[\s.:-]/g,'');
 function right(q,a){if(q[0]==='mc')return a===q[3];const v=norm(a||'');return q[2].some(x=>norm(x)===v||(/\d/.test(x)&&digits(x)===digits(v)))}
@@ -48,19 +80,19 @@ function voices(){const v=speechSynthesis.getVoices().filter(z=>/^en/i.test(z.la
   const m=pick(/\bmale|daniel|arthur|oliver|ryan|alex|fred|google uk english male/i)||v.find(z=>z!==f&&/en-(GB|AU|US)/i.test(z.lang))||f;return {W:f,M:m}}
 function play(){
   try{speechSynthesis.cancel()}catch(e){}
-  const L=LT.find(z=>z.id===X.id),V=voices();X.playing=true;X.plays++;draw();
+  const L=ALL().find(z=>z.id===X.id),V=voices();X.playing=true;X.plays++;draw();
   L.lines.forEach(([sp,tx],i)=>{const u=new SpeechSynthesisUtterance(tx);u.lang='en-GB';u.rate=X.rate;if(V[sp])u.voice=V[sp];u.pitch=sp==='M'?0.85:1.1;
     if(i===L.lines.length-1)u.onend=()=>{if(X){X.playing=false;draw(true)}};speechSynthesis.speak(u)});
 }
 function stop(){try{speechSynthesis.cancel()}catch(e){}if(X){X.playing=false}}
 function listHTML(){
   const x=t(),P=PARTS[A.S.lang==='en'?'en':'vi'];
-  return '<div class="sp-head"><h2>'+x.head+'</h2></div><p class="note" style="margin:0 0 12px">'+x.headD+'</p><div class="lgrid">'+LT.map((L,i)=>{const s=LS()[L.id];
+  return '<div class="sp-head"><h2>'+x.head+'</h2></div><p class="note" style="margin:0 0 12px">'+x.headD+'</p>'+aiBox()+'<div class="lgrid">'+ALL().map((L,i)=>{const s=LS()[L.id];
    return '<button type="button" class="lcard'+(s?' got':'')+'" data-li="'+L.id+'"><span class="lnum">Part '+L.part+' · '+x.lv[L.lv]+'</span><b>'+esc(A.S.lang==='en'?L.title:L.vi)+'</b><span>'+esc(L.type)+(s?' · '+x.best+' '+s.best+'/'+s.total:'')+'</span></button>'}).join('')+'</div>'+
    '<ul class="note" style="padding-left:18px;margin-top:10px">'+[1,2,3,4].map(k=>'<li>'+P[k]+'</li>').join('')+'</ul>';
 }
 function runHTML(){
-  const x=t(),L=LT.find(z=>z.id===X.id);let ok=0;
+  const x=t(),L=ALL().find(z=>z.id===X.id);let ok=0;
   const qs=L.q.map((q,k)=>{const a=X.a[k],r=X.sub&&right(q,a);if(r)ok++;
     if(q[0]==='mc')return '<div class="rq"><p><b>'+(k+1)+'.</b> '+esc(q[1])+'</p><div class="vopts">'+q[2].map((o,j)=>'<button type="button" class="tfb'+(a===j?' sel':'')+(X.sub&&j===q[3]?' right':'')+(X.sub&&a===j&&j!==q[3]?' bad':'')+'" data-lia="'+k+'|'+j+'"'+(X.sub?' disabled':'')+'>'+'ABC'[j]+'. '+esc(o)+'</button>').join('')+'</div></div>';
     const parts=q[1].split('___');
@@ -93,12 +125,14 @@ document.addEventListener('click',e=>{
   if(b.dataset.li){X={id:b.dataset.li,a:{},sub:false,plays:0,rate:0.85,playing:false};draw();window.scrollTo(0,0);return}
   if(b.dataset.lia){const [k,j]=b.dataset.lia.split('|').map(Number);X.a[k]=j;draw();return}
   const k=b.dataset.lix;
+  if(k&&k.startsWith('aip')){GEN.part=+k.slice(3);draw();return}
+  if(k==='aigen'){aiGen();return}
   if(k==='play')play();
   else if(k==='stop'){stop();draw(true)}
   else if(k==='back'){stop();X=null;draw()}
   else if(k==='submit'){stop();document.querySelectorAll('#liBox [data-lig]').forEach(i=>X.a[i.dataset.lig]=i.value);X.sub=true;draw()}
   else if(k==='again'){X={id:X.id,a:{},sub:false,plays:0,rate:X.rate,playing:false};draw()}
-  else if(k==='dict'){const L=LT.find(z=>z.id===X.id);const keys=L.q.filter(q=>q[0]==='gap').flatMap(q=>q[2]);
+  else if(k==='dict'){const L=ALL().find(z=>z.id===X.id);const keys=L.q.filter(q=>q[0]==='gap').flatMap(q=>q[2]);
     let lines=L.lines.map(l=>l[1]).filter(s=>keys.some(k=>new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i').test(s)));if(lines.length<3)lines=L.lines.map(l=>l[1]).slice(0,6);
     X=null;draw();if(A.dictReview)A.dictReview(lines.slice(0,8),L.title);window.scrollTo(0,0)}
 });
