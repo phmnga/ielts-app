@@ -25,6 +25,7 @@ const EMO={
 'increase':'📈','decrease':'📉','rise sharply':'🚀','fall slightly':'↘️','remain stable':'➖','fluctuate':'〰️','reach a peak':'⛰️','the lowest point':'🕳️','gradually':'🐢','significantly':'❗','compared to':'⚖️','overall':'🔭',
 'I strongly agree that':'👍👍','on the one hand':'🤚','therefore':'∴','moreover':'➕','advantage':'✅','disadvantage':'❌','in conclusion':'🏁'
 };
+Object.assign(EMO,window.EMO_MORE||{});
 const DECK={'v-home':'🏡','v-food':'🍜','v-work':'💼','v-free':'🎨','v-travel':'✈️','v-tech':'📱','v-env':'🌍','v-link':'🔗','v-health':'💪','v-edu':'🎓','v-family':'👪','v-shop':'🛍️','v-media':'📰','v-transport':'🚌','v-city':'🏙️','v-sport':'⚽','v-culture':'🎭','v-money':'💰','v-trend':'📈','v-opinion':'💭'};
 const KEY='nga-emo-v1';
 let CACHE={};try{CACHE=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
@@ -45,6 +46,7 @@ function fill(){
   });
 }
 A.picHTML=w=>'<div class="vpicRow"><span class="vpic" data-emo="'+esc(w)+'">'+esc(known(w))+'</span><button type="button" class="ghost mini" data-photo="'+esc(w)+'">🖼 '+(A.S.lang==='en'?'Real photo':'Ảnh thật')+'</button></div><div class="vphoto" data-photobox="'+esc(w)+'"></div>';
+Object.assign(DECK,window.DECK_EMO_MORE||{});
 A.deckEmo=id=>DECK[id]||'📘';
 
 /* Ảnh thật: Wikipedia trước, không có thì tìm trên Wikimedia Commons */
