@@ -1,7 +1,7 @@
 /* Đồng bộ dữ liệu giữa các máy: đăng nhập Google + Firestore (gói miễn phí Spark) */
 (function(){
 const A=window.APP;if(!A)return;
-const FB_CONFIG=null; // điền firebaseConfig của Nga vào đây
+const FB_CONFIG={apiKey:"AIzaSyDYMna5JAhGkc_wxsM1NhoLxIfcsOCrJ2w",authDomain:"nga-ielts.firebaseapp.com",projectId:"nga-ielts",storageBucket:"nga-ielts.firebasestorage.app",messagingSenderId:"954368838176",appId:"1:954368838176:web:e38d7ae84c4a593a838a45"};
 const V='13.2.0',CDN='https://cdn.jsdelivr.net/npm/firebase@'+V+'/';
 const $=id=>document.getElementById(id);
 const TX={vi:{title:'Đồng bộ giữa các máy',desc:'Đăng nhập Google để điện thoại và máy tính dùng chung một tiến độ học.',login:'Đăng nhập bằng Google',logout:'Đăng xuất',on:e=>'Đang đồng bộ với '+e,synced:t=>'Đã lưu lên mạng lúc '+t,err:'Chưa đồng bộ được: ',off:'Chưa có mạng, dữ liệu sẽ đồng bộ khi có mạng lại.'},
