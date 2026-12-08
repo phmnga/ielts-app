@@ -286,6 +286,11 @@ textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 .twhead .ghost{margin-left:auto}
 .rexp{margin-top:10px}
 @media(min-width:900px){.twsheet{padding-bottom:24px}}
+.tipmodal{position:fixed;inset:0;z-index:40;background:rgba(15,30,55,.45);display:none;overflow-y:auto;padding:24px 12px calc(90px + env(safe-area-inset-bottom,0px))}
+.tipmodal.on{display:block}
+.tipbox{max-width:640px;margin:0 auto;background:var(--card);border-radius:24px;padding:18px 18px 22px;box-shadow:0 10px 40px rgba(20,40,80,.3)}
+.tiplist{padding-left:20px;margin:6px 0 14px}.tiplist li{margin:0 0 8px;line-height:1.55}
+.tipbox .tfrow{flex-wrap:wrap}.tipbox .tfb{white-space:normal;text-align:left;height:auto;background:var(--main)}
 </style>
 </head>
 <body>
@@ -623,6 +628,7 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hos
 <script src="vocab-more.js"></script>
 <script src="lessons.js"></script>
 <script src="write.js"></script>
+<script src="tips.js"></script>
 <script src="sync.js"></script>
 </body>
 </html>
