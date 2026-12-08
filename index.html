@@ -275,6 +275,17 @@ textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 .wbetter{box-shadow:none;border:1px solid var(--line);text-align:left}
 .res ul{text-align:left}
 #wText{min-height:280px}
+.tw{cursor:pointer;border-radius:4px;transition:background .15s}
+.tw:hover{background:var(--main)}
+.tw.sv{background:color-mix(in srgb,var(--sun) 55%,transparent);border-bottom:2px solid var(--sund)}
+.twsheet{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;padding:0 12px calc(76px + env(safe-area-inset-bottom,0px))}
+.twsheet.on{display:block;pointer-events:none}
+.twbox{pointer-events:auto}
+.twbox{max-width:560px;margin:0 auto;background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:0 10px 40px rgba(20,40,80,.25);border:1px solid var(--line)}
+.twhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.twhead .ghost{margin-left:auto}
+.rexp{margin-top:10px}
+@media(min-width:900px){.twsheet{padding-bottom:24px}}
 </style>
 </head>
 <body>
@@ -600,7 +611,8 @@ $('remindForm').addEventListener('submit',async e=>{
   }catch(err){S.note='no';save();render()}
 });
 
-window.APP={S,save,saveLocal,render:()=>{render();timerUI()},L,ymd,setDone,toast,topic:()=>TOPICS[((dayDiff(START,ymd(new Date()))%TOPICS.length)+TOPICS.length)%TOPICS.length],onRender:null};
+const autoDone=id=>{const d=S.days[ymd(new Date())];if(!(d&&d[id]))setDone(id,true)};
+window.APP={S,save,saveLocal,render:()=>{render();timerUI()},L,ymd,setDone,autoDone,toast,topic:()=>TOPICS[((dayDiff(START,ymd(new Date()))%TOPICS.length)+TOPICS.length)%TOPICS.length],onRender:null};
 render();timerUI();
 setInterval(()=>{if(!S.timer)render()},60000);
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}

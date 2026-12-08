@@ -47,14 +47,14 @@ const TX={
  vi:{title:'Viết',intro:'Viết bài, AI chấm theo 4 tiêu chí IELTS và sửa từng câu.',para:'Đoạn ngắn',para_d:'80 đến 120 từ, chủ đề quen thuộc. Bắt đầu ở đây.',t1:'Task 1: tả biểu đồ',t1_d:'Ít nhất 150 từ, 20 phút.',t2:'Task 2: bài luận',t2_d:'Ít nhất 250 từ, 40 phút.',
   pick:'Chọn đề',aiNew:'AI tạo biểu đồ mới',making:'AI đang tạo đề...',back:'Quay lại',words:'từ',min:'tối thiểu',submit:'Nộp bài cho AI chấm',grading:'AI đang chấm bài...',
   timer:'Bấm giờ',stop:'Dừng',overall:'Band ước tính',tr1:'Task Achievement (đáp ứng đề)',tr2:'Task Response (trả lời đề)',cc:'Coherence & Cohesion (mạch lạc)',lr:'Lexical Resource (từ vựng)',gra:'Grammar (ngữ pháp)',
-  summary:'Nhận xét chung',fix:'Sửa lỗi',better:'Bài viết lại (gợi ý)',tips:'Lần sau hãy',again:'Viết lại bài này',other:'Chọn đề khác',done:'Xong, đánh dấu khối Đọc và viết',
+  summary:'Nhận xét chung',fix:'Sửa lỗi',better:'Bài viết lại (gợi ý)',tips:'Lần sau hãy',again:'Viết lại bài này',other:'Chọn đề khác',done:'Xong',
   needKey:'Cần nhập API key Gemini ở tab Nói trước nhé.',short:'Bài còn ngắn quá, viết thêm một chút nhé.',fail:'AI chưa chấm được, thử lại sau ít phút.',limit:'Đã hết lượt AI miễn phí tạm thời, đợi 1 phút rồi thử lại.',
   hist:'Bài đã viết',none:'Chưa có bài nào. Bắt đầu với một đoạn ngắn nhé!',note:'Điểm do AI ước tính để luyện tập, có thể lệch so với giám khảo thật.',tip1:'Gợi ý: câu mở đầu nói biểu đồ cho thấy gì, đoạn tổng quan nêu 2 xu hướng chính, 2 đoạn chi tiết có số liệu.',tip2:'Gợi ý: mở bài nêu ý kiến, 2 đoạn thân bài mỗi đoạn 1 ý chính có ví dụ, kết bài nhắc lại ý kiến.',tipp:'Gợi ý: câu chủ đề, 3 đến 4 câu giải thích hoặc ví dụ, câu kết.',
   data:'Số liệu',saved:'Đã lưu nháp'},
  en:{title:'Writing',intro:'Write, then AI scores you on the 4 IELTS criteria and corrects each sentence.',para:'Short paragraph',para_d:'80 to 120 words on a familiar topic. Start here.',t1:'Task 1: describe a chart',t1_d:'At least 150 words, 20 minutes.',t2:'Task 2: essay',t2_d:'At least 250 words, 40 minutes.',
   pick:'Choose a question',aiNew:'AI makes a new chart',making:'AI is making a question...',back:'Back',words:'words',min:'minimum',submit:'Submit for AI marking',grading:'AI is marking...',
   timer:'Timer',stop:'Stop',overall:'Estimated band',tr1:'Task Achievement',tr2:'Task Response',cc:'Coherence & Cohesion',lr:'Lexical Resource',gra:'Grammatical Range & Accuracy',
-  summary:'Overall comment',fix:'Corrections',better:'Rewritten version (suggestion)',tips:'Next time',again:'Rewrite this one',other:'Choose another question',done:'Done, tick Reading and writing',
+  summary:'Overall comment',fix:'Corrections',better:'Rewritten version (suggestion)',tips:'Next time',again:'Rewrite this one',other:'Choose another question',done:'Done',
   needKey:'Please add your Gemini API key in the Speaking tab first.',short:'Your text is too short, write a bit more.',fail:'AI could not mark it, try again in a few minutes.',limit:'Free AI limit reached for now, wait a minute and try again.',
   hist:'Your writing',none:'Nothing yet. Start with a short paragraph!',note:'Scores are AI estimates for practice and may differ from a real examiner.',tip1:'Tip: say what the chart shows, give an overview of 2 main trends, then 2 detail paragraphs with numbers.',tip2:'Tip: give your opinion in the introduction, 2 body paragraphs with one main idea and an example each, then a conclusion.',tipp:'Tip: a topic sentence, 3 or 4 sentences of reasons or examples, a closing sentence.',
   data:'Data',saved:'Draft saved'}
@@ -171,7 +171,7 @@ async function grade(){
     WS().push({date:A.ymd(new Date()),kind:W.kind,prompt:W.kind==='t1'?W.q.title:W.q,words:count(text),tr:j.tr,cc:j.cc,lr:j.lr,gra:j.gra,overall:j.overall});
     A.S.write=WS().slice(-60);
     const d=JSON.parse(localStorage.getItem(DKEY)||'{}');delete d[W.kind==='t1'?W.q.title:W.q];localStorage.setItem(DKEY,JSON.stringify(d));
-    A.save();
+    A.save();if(A.autoDone)A.autoDone('read');
   }catch(e){W.msg=e&&e.message==='LIMIT'?x.limit:x.fail}
   W.busy=false;draw();
 }
@@ -198,7 +198,7 @@ document.addEventListener('click',e=>{
   else if(k==='submit'){clearInterval(W.tick);W.tick=null;grade()}
   else if(k==='aichart')aiChart();
   else if(k==='again'){W.res=null;W.msg='';draw()}
-  else if(k==='done'){A.setDone('read',true);W.q=null;W.res=null;draw()}
+  else if(k==='done'){W.q=null;W.res=null;draw()}
   else if(k==='timer'){
     if(W.tick){clearInterval(W.tick);W.tick=null;draw();return}
     W.sec=TIME[W.kind]*60;W.tick=setInterval(()=>{W.sec--;const btn=document.querySelector('[data-w="timer"]');if(btn)btn.textContent=t().stop+' '+Math.floor(W.sec/60)+':'+String(W.sec%60).padStart(2,'0');if(W.sec<=0){clearInterval(W.tick);W.tick=null;draw()}},1000);draw();

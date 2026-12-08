@@ -13,7 +13,7 @@ const TX={
   start:'Bắt đầu',topic:'Chủ đề hôm nay: ',tap:'Bấm để nói',stop:'Bấm để dừng',listening:'Đang nghe...',type:'Hoặc gõ câu trả lời',send:'Gửi',noMic:'Trình duyệt này chưa nhận giọng nói được. Bạn dùng Chrome nhé, hoặc gõ câu trả lời.',
   thinking:'AI đang trả lời...',fix:'Sửa lỗi',better:'Câu hay hơn',words:'Từ mới',hear:'Nghe',end:'Kết thúc và chấm điểm',scoring:'Đang chấm điểm...',
   fc:'Trôi chảy và mạch lạc',lr:'Vốn từ',gra:'Ngữ pháp',pron:'Phát âm (ước lượng)',overall:'Band ước lượng',strong:'Điểm tốt',improve:'Cần cải thiện',pronNote:'AI chỉ đọc được chữ do máy nhận giọng ghi lại, nên điểm phát âm chỉ là ước lượng.',
-  again:'Luyện lượt mới',markDone:'Đánh dấu xong khối Nói',history:'Các buổi đã luyện',noHist:'Chưa có buổi nào. Hãy thử 5 phút đầu tiên!',limit:'Đã hết lượt miễn phí trong phút này. Chờ khoảng 1 phút rồi thử lại nhé.',err:'Có lỗi khi gọi AI: ',changeKey:'Đổi mã API',speed:'Tốc độ đọc',slow:'Chậm',normal:'Bình thường',prep:'Chuẩn bị',saved:n=>'Đã lưu '+n+' từ mới vào sổ từ vựng.',tooShort:'Bạn nói thêm vài câu nữa rồi hãy chấm điểm nhé.'},
+  again:'Luyện lượt mới',markDone:'Xong',history:'Các buổi đã luyện',noHist:'Chưa có buổi nào. Hãy thử 5 phút đầu tiên!',limit:'Đã hết lượt miễn phí trong phút này. Chờ khoảng 1 phút rồi thử lại nhé.',err:'Có lỗi khi gọi AI: ',changeKey:'Đổi mã API',speed:'Tốc độ đọc',slow:'Chậm',normal:'Bình thường',prep:'Chuẩn bị',saved:n=>'Đã lưu '+n+' từ mới vào sổ từ vựng.',tooShort:'Bạn nói thêm vài câu nữa rồi hãy chấm điểm nhé.'},
  en:{title:'Speaking with AI',setup:'Connect the free AI (one time)',s1:'Open Google AI Studio with your Gmail account.',s2:'Click "Create API key", then copy the key.',s3:'Paste the key below and click Save.',open:'Open Google AI Studio',keyL:'Gemini API key',save:'Save and check',keyNote:'The key is stored on this device only and is sent nowhere except Google. On the free tier Google may use your chats to improve its AI, so do not share sensitive personal information.',
   checking:'Checking the key...',ok:m=>'Connected. Using model '+m+'.',bad:'The key is wrong or not usable yet. Please check it.',offline:'This preview cannot reach the AI. This part works once the app is on your own site (GitHub Pages).',
   mode:'Choose a practice mode',other:'Other topic',m_chat:'Easy chat',m_p1:'Speaking Part 1',m_p2:'Speaking Part 2',m_p3:'Speaking Part 3',
@@ -21,7 +21,7 @@ const TX={
   start:'Start',topic:"Today's topic: ",tap:'Tap to speak',stop:'Tap to stop',listening:'Listening...',type:'Or type your answer',send:'Send',noMic:'This browser cannot recognise speech. Please use Chrome, or type your answer.',
   thinking:'AI is replying...',fix:'Corrections',better:'Better version',words:'New words',hear:'Listen',end:'Finish and get scores',scoring:'Scoring...',
   fc:'Fluency and coherence',lr:'Vocabulary',gra:'Grammar',pron:'Pronunciation (estimate)',overall:'Estimated band',strong:'Strengths',improve:'To improve',pronNote:'The AI only reads the text captured by speech recognition, so pronunciation is an estimate.',
-  again:'New session',markDone:'Mark Speaking block done',history:'Past sessions',noHist:'No sessions yet. Try your first 5 minutes!',limit:'Free limit reached for this minute. Wait about 1 minute and try again.',err:'Error calling the AI: ',changeKey:'Change API key',speed:'Reading speed',slow:'Slow',normal:'Normal',prep:'Prepare',saved:n=>n+' new words saved to your vocabulary notebook.',tooShort:'Say a few more sentences before scoring.'}
+  again:'New session',markDone:'Done',history:'Past sessions',noHist:'No sessions yet. Try your first 5 minutes!',limit:'Free limit reached for this minute. Wait about 1 minute and try again.',err:'Error calling the AI: ',changeKey:'Change API key',speed:'Reading speed',slow:'Slow',normal:'Normal',prep:'Prepare',saved:n=>n+' new words saved to your vocabulary notebook.',tooShort:'Say a few more sentences before scoring.'}
 };
 const t=()=>TX[A.S.lang]||TX.vi;
 
@@ -66,6 +66,7 @@ async function pickModel(key){
 function speak(text){
   try{
     if(!('speechSynthesis' in window)||!text)return;
+    if(C.rec){const r=C.rec;C.rec=null;C.recOn=false;clearTimeout(C.silT);try{r.abort()}catch(e){}}
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=A.S.ai.rate||0.9;
     const v=speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));
@@ -73,17 +74,25 @@ function speak(text){
   }catch(e){}
 }
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function micStop(abort){const r=C.rec;if(!r)return;clearTimeout(C.silT);try{abort?r.abort():r.stop()}catch(e){}}
 function micToggle(){
-  if(C.recOn){try{C.rec.stop()}catch(e){}return}
+  if(C.recOn){micStop(false);return}
   if(!SR){C.status=t().noMic;draw();return}
   try{speechSynthesis.cancel()}catch(e){}
+  const box0=$('spInput');if(box0)box0.value='';
   const r=new SR();r.lang='en-US';r.interimResults=true;r.continuous=true;
-  let finalT='';
-  r.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)finalT+=x[0].transcript+' ';else interim+=x[0].transcript}
-    const box=$('spInput');if(box)box.value=(finalT+interim).trim()};
-  r.onerror=e=>{C.status=(e.error==='not-allowed'||e.error==='service-not-allowed')?t().noMic:'';};
-  r.onend=()=>{C.recOn=false;draw(true);const v=($('spInput')||{}).value;if(v&&v.trim())send(v.trim())};
-  C.rec=r;C.recOn=true;try{r.start()}catch(e){C.recOn=false;C.status=t().noMic}
+  let done=false;
+  const arm=()=>{clearTimeout(C.silT);C.silT=setTimeout(()=>{if(C.rec===r)micStop(false)},5000)};
+  r.onresult=e=>{
+    if(C.rec!==r||done)return;
+    /* Ghép lại toàn bộ từ đầu mỗi lần. iPhone đôi khi trả kết quả dồn (câu sau chứa cả câu trước), nên bỏ phần lặp. */
+    let txt='';
+    for(let i=0;i<e.results.length;i++){const p=e.results[i][0].transcript.trim();if(!p)continue;
+      if(txt&&p.toLowerCase().startsWith(txt.toLowerCase()))txt=p;else if(!txt.toLowerCase().endsWith(p.toLowerCase()))txt=(txt+' '+p).trim()}
+    const box=$('spInput');if(box)box.value=txt;arm()};
+  r.onerror=e=>{if(C.rec!==r)return;C.status=(e.error==='not-allowed'||e.error==='service-not-allowed')?t().noMic:'';};
+  r.onend=()=>{if(C.rec!==r||done)return;done=true;clearTimeout(C.silT);C.rec=null;C.recOn=false;const v=($('spInput')||{}).value;draw(true);if(v&&v.trim())send(v.trim())};
+  C.rec=r;C.recOn=true;try{r.start();arm()}catch(e){C.rec=null;C.recOn=false;C.status=t().noMic}
   draw(true);
 }
 
@@ -101,7 +110,7 @@ async function turn(userText){
   }catch(e){C.contents.pop();C.status=e.message==='LIMIT'?t().limit:(/Failed to fetch|NetworkError|Load failed/i.test(e.message)?t().offline:t().err+e.message)}
   C.busy=false;draw();
 }
-function send(text){if(C.busy||!text)return;C.msgs.push({who:'me',text});const b=$('spInput');if(b)b.value='';turn(text)}
+function send(text){if(C.busy||!text)return;if(C.rec){const r=C.rec;C.rec=null;C.recOn=false;try{r.abort()}catch(e){}}C.msgs.push({who:'me',text});const b=$('spInput');if(b)b.value='';turn(text)}
 function start(){
   C.msgs=[];C.contents=[];C.scores=null;C.status='';
   const cc=window.CUE_CARDS||[];C.card=C.mode==='p2'&&cc.length?cc[Math.floor(Math.random()*cc.length)]:'';
@@ -121,7 +130,7 @@ async function score(){
   try{
     const raw=await gem([{role:'user',parts:[{text:prompt}]}],'You are a strict but kind certified IELTS Speaking examiner.');
     const j=parseJ(raw);if(!j)throw new Error('JSON');
-    C.scores=j;C.status='';
+    C.scores=j;C.status='';if(A.autoDone)A.autoDone('speak');
     A.S.speak.push({date:A.ymd(new Date()),mode:C.mode,fc:j.fc,lr:j.lr,gra:j.gra,pron:j.pron,overall:j.overall,turns:mine.length});A.save();
   }catch(e){C.status=e.message==='LIMIT'?t().limit:t().err+e.message}
   C.busy=false;draw();
@@ -204,7 +213,7 @@ document.addEventListener('click',e=>{
   else if(k==='mic')micToggle();
   else if(k==='score')score();
   else if(k==='again'){C.msgs=[];C.scores=null;C.status='';draw()}
-  else if(k==='done'){A.setDone('speak',true);C.msgs=[];C.scores=null;draw()}
+  else if(k==='done'){A.autoDone('speak');C.msgs=[];C.scores=null;draw()}
   else if(k==='key'){C.editKey=!C.editKey;C.status='';draw()}
   else if(k==='prep'){C.prep=60;clearInterval(prepT);prepT=setInterval(()=>{C.prep--;if(C.prep<=0){clearInterval(prepT);C.prep=0;micToggle()}draw(true)},1000);draw(true)}
 });
