@@ -8,7 +8,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const TX={
  vi:{title:'Luyện nói với AI',setup:'Kết nối AI miễn phí (làm 1 lần)',s1:'Mở Google AI Studio bằng tài khoản Gmail của bạn.',s2:'Bấm "Create API key", rồi bấm sao chép mã.',s3:'Dán mã vào ô dưới đây và bấm Lưu.',open:'Mở Google AI Studio',keyL:'Mã API Gemini',save:'Lưu và kiểm tra',keyNote:'Mã chỉ lưu trên máy này, không gửi đi đâu ngoài Google. Ở gói miễn phí, Google có thể dùng nội dung trò chuyện để cải thiện AI, nên đừng nói thông tin cá nhân nhạy cảm.',
   checking:'Đang kiểm tra mã...',ok:m=>'Đã kết nối. Đang dùng mô hình '+m+'.',bad:'Mã chưa đúng hoặc chưa dùng được. Bạn kiểm tra lại nhé.',offline:'Bản xem thử chưa gọi được AI. Phần này chạy khi app ở trên trang riêng của bạn (GitHub Pages).',
-  mode:'Chọn kiểu luyện',m_chat:'Trò chuyện nhẹ nhàng',m_p1:'Speaking Part 1',m_p2:'Speaking Part 2',m_p3:'Speaking Part 3',
+  mode:'Chọn kiểu luyện',other:'Đổi chủ đề',m_chat:'Trò chuyện nhẹ nhàng',m_p1:'Speaking Part 1',m_p2:'Speaking Part 2',m_p3:'Speaking Part 3',
   md_chat:'Nói chuyện như với bạn bè về chủ đề hôm nay. Dễ nhất.',md_p1:'Giám khảo hỏi các câu ngắn về bản thân bạn.',md_p2:'Nhận thẻ đề, chuẩn bị 1 phút, nói 1 đến 2 phút.',md_p3:'Thảo luận sâu hơn, cần nêu ý kiến và lý do.',
   start:'Bắt đầu',topic:'Chủ đề hôm nay: ',tap:'Bấm để nói',stop:'Bấm để dừng',listening:'Đang nghe...',type:'Hoặc gõ câu trả lời',send:'Gửi',noMic:'Trình duyệt này chưa nhận giọng nói được. Bạn dùng Chrome nhé, hoặc gõ câu trả lời.',
   thinking:'AI đang trả lời...',fix:'Sửa lỗi',better:'Câu hay hơn',words:'Từ mới',hear:'Nghe',end:'Kết thúc và chấm điểm',scoring:'Đang chấm điểm...',
@@ -16,7 +16,7 @@ const TX={
   again:'Luyện lượt mới',markDone:'Đánh dấu xong khối Nói',history:'Các buổi đã luyện',noHist:'Chưa có buổi nào. Hãy thử 5 phút đầu tiên!',limit:'Đã hết lượt miễn phí trong phút này. Chờ khoảng 1 phút rồi thử lại nhé.',err:'Có lỗi khi gọi AI: ',changeKey:'Đổi mã API',speed:'Tốc độ đọc',slow:'Chậm',normal:'Bình thường',prep:'Chuẩn bị',saved:n=>'Đã lưu '+n+' từ mới vào sổ từ vựng.',tooShort:'Bạn nói thêm vài câu nữa rồi hãy chấm điểm nhé.'},
  en:{title:'Speaking with AI',setup:'Connect the free AI (one time)',s1:'Open Google AI Studio with your Gmail account.',s2:'Click "Create API key", then copy the key.',s3:'Paste the key below and click Save.',open:'Open Google AI Studio',keyL:'Gemini API key',save:'Save and check',keyNote:'The key is stored on this device only and is sent nowhere except Google. On the free tier Google may use your chats to improve its AI, so do not share sensitive personal information.',
   checking:'Checking the key...',ok:m=>'Connected. Using model '+m+'.',bad:'The key is wrong or not usable yet. Please check it.',offline:'This preview cannot reach the AI. This part works once the app is on your own site (GitHub Pages).',
-  mode:'Choose a practice mode',m_chat:'Easy chat',m_p1:'Speaking Part 1',m_p2:'Speaking Part 2',m_p3:'Speaking Part 3',
+  mode:'Choose a practice mode',other:'Other topic',m_chat:'Easy chat',m_p1:'Speaking Part 1',m_p2:'Speaking Part 2',m_p3:'Speaking Part 3',
   md_chat:"Chat like a friend about today's topic. Easiest.",md_p1:'The examiner asks short questions about you.',md_p2:'Get a cue card, prepare 1 minute, speak 1 to 2 minutes.',md_p3:'Deeper discussion with opinions and reasons.',
   start:'Start',topic:"Today's topic: ",tap:'Tap to speak',stop:'Tap to stop',listening:'Listening...',type:'Or type your answer',send:'Send',noMic:'This browser cannot recognise speech. Please use Chrome, or type your answer.',
   thinking:'AI is replying...',fix:'Corrections',better:'Better version',words:'New words',hear:'Listen',end:'Finish and get scores',scoring:'Scoring...',
@@ -25,16 +25,17 @@ const TX={
 };
 const t=()=>TX[A.S.lang]||TX.vi;
 
-let C={mode:'chat',msgs:[],contents:[],busy:false,scores:null,rec:null,recOn:false,status:'',prep:0};
+let C={tp:'',card:'',mode:'chat',msgs:[],contents:[],busy:false,scores:null,rec:null,recOn:false,status:'',prep:0};
 A.S.ai=A.S.ai||{key:'',model:''};A.S.speak=A.S.speak||[];A.S.words=A.S.words||[];
 
+const curTopic=()=>C.tp||A.topic()[0];
 function sys(mode){
   const fb=A.S.lang==='en'?'English':'Vietnamese';
-  const topic=A.topic()[0];
+  const topic=curTopic();
   const base='You are a kind, encouraging English speaking partner for a Vietnamese learner at about CEFR A2 to B1 (IELTS 3.0 to 4.0) who wants IELTS 6.5. Use simple, clear English (A2 to B1 words, short sentences). Ask exactly ONE question per turn. Never answer for the learner. ';
   const m={chat:'Have a friendly casual conversation about the topic "'+topic+'". Share a tiny bit about yourself, then ask a follow-up question.',
    p1:'Act as an IELTS Speaking Part 1 examiner. Ask short personal questions about "'+topic+'", then move to one other common Part 1 topic. Keep replies to one short sentence plus the question.',
-   p2:'Act as an IELTS Speaking Part 2 examiner. On START, give one suitable cue card in "reply": the main task line, then "You should say:" and 3 or 4 bullet prompts, each on a new line starting with "- ", and "and explain ...". After the learner speaks, ask ONE short rounding-off question.',
+   p2:'Act as an IELTS Speaking Part 2 examiner. On START, give the learner the cue card included in the START message, copied exactly in "reply" (keep its line breaks, bullets start with "- "), and tell them they have one minute to prepare. After the learner speaks, ask ONE short rounding-off question.',
    p3:'Act as an IELTS Speaking Part 3 examiner. Ask discussion questions linked to "'+topic+'" (society, comparisons, past vs future). Ask the learner to give reasons and examples.'}[mode];
   return base+m+' Always respond ONLY with JSON: {"reply": string (your next spoken turn in English), "corrections": [{"wrong": string, "right": string, "why": string}] (grammar or word mistakes in the learner\'s LAST message, max 3, empty if none or on START; "why" in '+fb+', very short), "better": string (a natural, slightly more advanced version of the learner\'s last answer, at about B1 to B2 level, max 3 sentences; empty on START), "new_words": [{"word": string, "meaning": string}] (0 to 3 useful words or phrases from "better" or "reply", meaning in '+fb+')}. Speech is captured by speech recognition, so ignore punctuation and capitalisation errors.';
 }
@@ -103,7 +104,8 @@ async function turn(userText){
 function send(text){if(C.busy||!text)return;C.msgs.push({who:'me',text});const b=$('spInput');if(b)b.value='';turn(text)}
 function start(){
   C.msgs=[];C.contents=[];C.scores=null;C.status='';
-  turn('START. Topic: '+A.topic()[0]+'. Begin now.');
+  const cc=window.CUE_CARDS||[];C.card=C.mode==='p2'&&cc.length?cc[Math.floor(Math.random()*cc.length)]:'';
+  turn('START. Topic: '+curTopic()+'.'+(C.card?' Cue card:\n'+C.card:'')+' Begin now.');
 }
 function addWords(ws){
   let n=0;ws.forEach(w=>{if(w&&w.word&&!A.S.words.some(x=>x.word.toLowerCase()===w.word.toLowerCase())){A.S.words.push({word:w.word,meaning:w.meaning||'',from:'speak',date:A.ymd(new Date()),box:0});n++}});
@@ -164,7 +166,7 @@ function draw(keepInput){
   let h='<div class="sp-head"><h2>'+x.title+'</h2>'+(A.S.ai.key?'<button type="button" class="ghost mini" data-sp="key">'+x.changeKey+'</button>':'')+'</div>';
   if(!A.S.ai.key||C.editKey){root.innerHTML=h+setupHTML();bindKey();return}
   if(!C.msgs.length){
-    h+='<p class="sub" style="margin-bottom:12px">'+x.topic+esc(A.topic()[0])+'</p><div class="modes">'+['chat','p1','p2','p3'].map(k=>'<button type="button" class="mode'+(C.mode===k?' sel':'')+'" data-mode="'+k+'"><b>'+x['m_'+k]+'</b><span>'+x['md_'+k]+'</span></button>').join('')+'</div>'+
+    h+='<p class="sub" style="margin-bottom:12px">'+x.topic+esc(curTopic())+' <button type="button" class="ghost mini" data-sp="newtopic">'+x.other+'</button></p><div class="modes">'+['chat','p1','p2','p3'].map(k=>'<button type="button" class="mode'+(C.mode===k?' sel':'')+'" data-mode="'+k+'"><b>'+x['m_'+k]+'</b><span>'+x['md_'+k]+'</span></button>').join('')+'</div>'+
      '<div class="qnav"><label class="speed">'+x.speed+' <select id="spRate"><option value="0.8">'+x.slow+'</option><option value="0.9">'+x.normal+'</option><option value="1">1.0</option></select></label><button type="button" data-sp="start"'+(C.busy?' disabled':'')+'>'+x.start+'</button></div>'+
      (C.status?'<p class="sp-status">'+esc(C.status)+'</p>':'')+histHTML();
     root.innerHTML=h;const sel=$('spRate');if(sel){sel.value=String(A.S.ai.rate||0.9);sel.onchange=()=>{A.S.ai.rate=+sel.value;A.save()}}
@@ -198,6 +200,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.sayb){speak(C.msgs[+b.dataset.sayb].fb.b);return}
   const k=b.dataset.sp;
   if(k==='start')start();
+  else if(k==='newtopic'){const L=window.TOPICS_DATA||[];if(L.length){let n;do{n=L[Math.floor(Math.random()*L.length)][0]}while(L.length>1&&n===curTopic());C.tp=n}draw()}
   else if(k==='mic')micToggle();
   else if(k==='score')score();
   else if(k==='again'){C.msgs=[];C.scores=null;C.status='';draw()}
