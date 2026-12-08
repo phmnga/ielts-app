@@ -291,6 +291,25 @@ textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 .tipbox{max-width:640px;margin:0 auto;background:var(--card);border-radius:24px;padding:18px 18px 22px;box-shadow:0 10px 40px rgba(20,40,80,.3)}
 .tiplist{padding-left:20px;margin:6px 0 14px}.tiplist li{margin:0 0 8px;line-height:1.55}
 .tipbox .tfrow{flex-wrap:wrap}.tipbox .tfb{white-space:normal;text-align:left;height:auto;background:var(--main)}
+.vmatch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.vmatch>div{display:flex;flex-direction:column;gap:8px}
+.vm{background:var(--main);color:var(--ink);border:2px solid transparent;border-radius:14px;font-size:15px;font-weight:600;min-height:52px;padding:8px 10px;white-space:normal;text-align:left;justify-content:flex-start}
+.vm.sel{border-color:var(--acc)}
+.vm.ok{background:color-mix(in srgb,var(--mint) 70%,transparent);color:var(--mintd);opacity:.8}
+.vm.bad{border-color:#d6455d;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.vopts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.vopts .tfb{width:100%;text-align:left;justify-content:flex-start;white-space:normal;height:auto;min-height:48px}
+.li-gap{width:9em;display:inline-block;margin:4px 6px;padding:6px 10px;min-height:0}
+.lscript{background:var(--card);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.6;border:1px solid var(--line)}
+.lscript p{margin:0 0 6px}.lscript mark{background:color-mix(in srgb,var(--sun) 70%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.ipaRow{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 8px}
+.ipa{font-family:"Lucida Sans Unicode","Arial Unicode MS",system-ui,sans-serif;color:var(--muted);font-size:17px}
+.twhead .ipa{font-size:15px}.twhead [data-aud]{margin-left:0}
+.lkform{display:flex;gap:8px}.lkform input{flex:1;min-width:0}
+.lkres{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.lkres p{margin:6px 0}
+#lkWrap{margin-bottom:16px}
+.wmodel{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.wmodel p{margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -626,7 +645,10 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hos
 <script src="speak.js"></script>
 <script src="lessons-data.js"></script>
 <script src="vocab-more.js"></script>
+<script src="vocab-extra.js"></script>
 <script src="lessons.js"></script>
+<script src="vocab-test.js"></script>
+<script src="listen-ielts.js"></script>
 <script src="write.js"></script>
 <script src="tips.js"></script>
 <script src="sync.js"></script>

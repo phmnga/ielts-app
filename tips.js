@@ -101,8 +101,38 @@ const TIPS=[
      ['Kể về một chuyến đi năm ngoái, dùng thì:',['Hiện tại đơn','Quá khứ đơn','Tương lai'],1,'Chuyện đã xảy ra dùng quá khứ đơn.'],
      ['Phần "and explain why…" là chỗ để:',['Kết thúc sớm','Nói cảm xúc và lý do','Hỏi lại giám khảo'],1,'Đây là phần dễ kéo dài và ghi điểm.']]}
 ];
-const TX={vi:{head:'Mẹo làm bài',open:'Học mẹo',quiz:'Thử nhanh',check:'Kiểm tra',close:'Đóng',right:'Đúng',wrong:'Chưa đúng',score:(a,b)=>'Bạn đúng '+a+'/'+b,again:'Làm lại',done:'đã học'},
-          en:{head:'Exam tips',open:'Learn',quiz:'Quick check',check:'Check',close:'Close',right:'Correct',wrong:'Not quite',score:(a,b)=>'You got '+a+'/'+b,again:'Try again',done:'learned'}};
+const GUIDES=[
+ {id:'g-listen',skill:'listen',title:'Cấu trúc bài thi Nghe',body:[
+  '4 phần (Part), 40 câu, khoảng 30 phút nghe. Thi trên giấy có thêm 10 phút chép đáp án, thi máy có 2 phút kiểm tra. Mỗi bài chỉ nghe MỘT lần.',
+  'Part 1: hai người nói chuyện đời thường (đặt phòng, đăng ký). Thường là điền form: tên, số, ngày. Dễ nhất, cố đúng 8–10 câu.',
+  'Part 2: một người nói về một nơi hoặc sự kiện (hướng dẫn viên, thông báo). Hay có trắc nghiệm, bản đồ (map), nối.',
+  'Part 3: 2–3 người (thường là sinh viên và thầy cô) bàn về bài tập. Hay có trắc nghiệm và nối. Nghe ý cuối cùng mà họ chốt.',
+  'Part 4: bài giảng học thuật, một người nói, không có chỗ nghỉ giữa. Thường điền ghi chú, mỗi chỗ 1 từ.',
+  'Trước mỗi phần có thời gian đọc câu hỏi: gạch chân từ khoá, đoán loại từ cần điền.',
+  'Để đạt 6.5 cần đúng khoảng 30/40 câu. Ở mức hiện tại, hãy chắc Part 1 và Part 2 trước.']},
+ {id:'g-read',skill:'read',title:'Cấu trúc bài thi Đọc (Academic)',body:[
+  '3 bài đọc dài, 40 câu, 60 phút, KHÔNG có thời gian chép thêm. Bài sau khó hơn bài trước.',
+  'Dạng câu hỏi hay gặp: True/False/Not Given, điền từ (gap fill), trắc nghiệm, nối tiêu đề với đoạn (matching headings), nối thông tin với đoạn, nối tên người.',
+  'Phần lớn câu hỏi đi theo thứ tự trong bài, trừ dạng nối tiêu đề và nối thông tin.',
+  'Chia giờ: bài 1 khoảng 17 phút, bài 2 khoảng 20 phút, bài 3 khoảng 23 phút.',
+  'Để đạt 6.5 cần đúng khoảng 27/40 câu. Không bị trừ điểm khi sai, nên đừng để trống.',
+  'Sau mỗi bài luyện: xem lại câu sai, tìm câu trong bài chứa đáp án và ghi cặp từ đồng nghĩa (tab Đọc có nút AI giải thích).']},
+ {id:'g-write',skill:'write',title:'Cấu trúc bài thi Viết (Academic)',body:[
+  '60 phút, 2 bài. Task 1 nên làm 20 phút, Task 2 nên làm 40 phút. Task 2 chiếm 2/3 điểm.',
+  'Task 1: tả biểu đồ (đường, cột, tròn, bảng), quy trình hoặc bản đồ, ít nhất 150 từ. Bố cục: mở bài, tổng quan, 2 đoạn chi tiết.',
+  'Task 2: bài luận ít nhất 250 từ. Các dạng: nêu ý kiến (agree/disagree), thảo luận 2 quan điểm (discuss both views), ưu và nhược điểm, nguyên nhân và giải pháp, câu hỏi kép.',
+  'Chấm theo 4 tiêu chí bằng nhau: trả lời đúng đề, mạch lạc, từ vựng, ngữ pháp. Tab Viết của app chấm đúng 4 tiêu chí này.',
+  'Lộ trình: tháng 12 viết đoạn ngắn để quen câu đúng → tháng 1 Task 1 → tháng 2 trở đi Task 2. Mỗi bài viết xong, đọc bài mẫu trong app rồi viết lại.']},
+ {id:'g-speak',skill:'speak',title:'Cấu trúc bài thi Nói',body:[
+  '11–14 phút, nói chuyện trực tiếp với giám khảo, có ghi âm.',
+  'Part 1 (4–5 phút): câu hỏi ngắn về bạn: quê, việc làm, sở thích. Trả lời 2–3 câu.',
+  'Part 2 (3–4 phút): nhận thẻ đề, có 1 phút chuẩn bị và ghi chú, rồi nói 1–2 phút liên tục.',
+  'Part 3 (4–5 phút): thảo luận sâu hơn về chủ đề Part 2: so sánh, nêu ý kiến, dự đoán. Cần lý do và ví dụ.',
+  'Chấm theo 4 tiêu chí: trôi chảy và mạch lạc, từ vựng, ngữ pháp, phát âm.',
+  'Trong app: luyện Part 1 tới khi AI cho khoảng 5.0–5.5 mới chuyển sang Part 2. Chế độ Part 2 có đồng hồ 1 phút chuẩn bị như thi thật.']}
+];
+const TX={vi:{head:'Mẹo làm bài',open:'Học mẹo',quiz:'Thử nhanh',check:'Kiểm tra',close:'Đóng',right:'Đúng',wrong:'Chưa đúng',score:(a,b)=>'Bạn đúng '+a+'/'+b,again:'Làm lại',done:'đã học',guide:'Hướng dẫn'},
+          en:{head:'Exam tips',open:'Learn',quiz:'Quick check',check:'Check',close:'Close',right:'Correct',wrong:'Not quite',score:(a,b)=>'You got '+a+'/'+b,again:'Try again',done:'learned',guide:'Guide'}};
 const t=()=>TX[A.S.lang==='en'?'en':'vi'];
 const ST=()=>{if(!A.S.tips||typeof A.S.tips!=='object')A.S.tips={};return A.S.tips};
 let OPEN=null;
@@ -111,15 +141,17 @@ function slots(){
   ['listen','read','write','speak'].forEach(sk=>{
     const root=$({listen:'listenRoot',read:'readRoot',write:'writeRoot',speak:'speakRoot'}[sk]);if(!root)return;
     let el=$('tips-'+sk);if(!el){el=document.createElement('div');el.id='tips-'+sk;el.className='tipslot';root.parentNode.insertBefore(el,root.nextSibling)}
-    const list=TIPS.filter(x=>x.skill===sk),x=t();
-    el.innerHTML='<h3 style="margin-top:22px">'+x.head+'</h3><div class="lgrid">'+list.map(tp=>{const s=ST()[tp.id];return '<button type="button" class="lcard'+(s?' got':'')+'" data-tip="'+tp.id+'"><span class="lnum">'+(s?'✓ '+s+'/3':x.open)+'</span><b>'+esc(tp.title)+'</b></button>'}).join('')+'</div>';
+    const list=GUIDES.filter(x=>x.skill===sk).concat(TIPS.filter(x=>x.skill===sk)),x=t();
+    el.innerHTML='<h3 style="margin-top:22px">'+x.head+' & '+x.guide.toLowerCase()+'</h3><div class="lgrid">'+list.map(tp=>{const s=ST()[tp.id];return '<button type="button" class="lcard'+(s?' got':'')+(tp.q?'':' guide')+'" data-tip="'+tp.id+'"><span class="lnum">'+(tp.q?(s?'✓ '+s+'/3':x.open):x.guide)+'</span><b>'+esc(tp.title)+'</b></button>'}).join('')+'</div>';
   });
 }
 function modal(){
   let el=$('tipModal');if(!el){el=document.createElement('div');el.id='tipModal';el.className='tipmodal';document.body.appendChild(el)}
   if(!OPEN){el.classList.remove('on');el.innerHTML='';document.body.style.overflow='';return}
-  const tp=TIPS.find(z=>z.id===OPEN.id),x=t();el.classList.add('on');document.body.style.overflow='hidden';
-  let h='<div class="tipbox"><div class="sp-head"><h2>'+esc(tp.title)+'</h2><button type="button" class="ghost mini" data-tipx="close">'+x.close+'</button></div><ul class="tiplist">'+tp.body.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul><h3>'+x.quiz+'</h3>';
+  const tp=TIPS.concat(GUIDES).find(z=>z.id===OPEN.id),x=t();el.classList.add('on');document.body.style.overflow='hidden';
+  let h='<div class="tipbox"><div class="sp-head"><h2>'+esc(tp.title)+'</h2><button type="button" class="ghost mini" data-tipx="close">'+x.close+'</button></div><ul class="tiplist">'+tp.body.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>';
+  if(!tp.q){ST()[tp.id]=1;el.innerHTML=h+'<div class="qnav"><span></span><button type="button" data-tipx="close">'+x.close+'</button></div></div>';return}
+  h+='<h3>'+x.quiz+'</h3>';
   tp.q.forEach((q,i)=>{const a=OPEN.a[i];
     h+='<div class="rq"><p><b>'+(i+1)+'.</b> '+esc(q[0])+'</p><div class="tfrow">'+q[1].map((o,j)=>'<button type="button" class="tfb'+(a===j?' sel':'')+(OPEN.sub&&j===q[2]?' right':'')+(OPEN.sub&&a===j&&j!==q[2]?' bad':'')+'" data-tipa="'+i+'|'+j+'"'+(OPEN.sub?' disabled':'')+'>'+esc(o)+'</button>').join('')+'</div>'+
      (OPEN.sub?'<p class="note">'+(a===q[2]?'✓ '+x.right:'✗ '+x.wrong)+'. '+esc(q[3])+'</p>':'')+'</div>'});
