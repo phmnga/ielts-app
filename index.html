@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nga học IELTS</title>
+<meta name="claude:search" content="Ứng dụng học IELTS cá nhân với bảng học mỗi ngày chia thành các khối Nói, Nghe, Từ vựng, Đọc và Viết. Người học bấm giờ từng khối, tick hoàn thành, làm bài test ngữ pháp 20 câu có chấm điểm theo chủ điểm, luyện nói tiếng Anh với AI bằng giọng nói kèm sửa lỗi và chấm band Speaking, theo dõi chuỗi ngày học, vòng tiến độ và khu vườn thói quen. Giao diện tông xanh dương nhạt pastel, có chuyển ngôn ngữ Anh và Việt, giống một cuốn sổ kế hoạch học tập hoặc ứng dụng theo dõi thói quen.">
+<meta name="theme-color" content="#cfe6ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm and encouraging, a study companion for one person
+   IDEA a pastel study planner: today's page with time blocks and stickers
+   PICTURE a big progress ring for today's 120 minutes beside a habit garden of every day until April
+   COLOUR pale sky ground, light-blue field band, mint, lavender and butter as block colours, deep navy ink, clear blue accent
+   TYPE Fredoka for headings and numbers, Nunito for text
+   LAYOUT laptop: rose band with ring + garden, then 2x2 blocks, then goals + reminders; phone: one column, bottom tab bar */
+:root{color-scheme:light dark;--bg:light-dark(#f4f9ff,#0f1722);--ink:light-dark(#16304d,#e6f1ff);--muted:light-dark(#5a7089,#a7bdd6);--card:light-dark(#ffffff,#18243a);--line:light-dark(#dbe8f6,#26364f);--main:light-dark(#cfe6ff,#15304d);--acc:light-dark(#1d6fd6,#8cc4ff);--mint:light-dark(#c8f0de,#1d4236);--mintd:light-dark(#2f9e74,#7ee0b5);--sun:light-dark(#ffe7a3,#4d3d12);--sund:light-dark(#b7790b,#ffd166);--sky:light-dark(#e3ddfb,#2c2447);--skyd:light-dark(#6047c9,#c3b4ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,.num{font-family:Fredoka,Nunito,sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,6vw,46px);font-weight:700}
+h2{font-size:24px;font-weight:600;margin-bottom:14px}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{background:var(--main);padding:22px 0 30px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:22px}
+.sub{color:var(--ink);opacity:.8;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:8px 14px;font-weight:700;white-space:nowrap}
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px}
+.panel{background:var(--card);border-radius:24px;padding:20px}
+.ringbox{display:grid;place-items:center;text-align:center;gap:10px}
+.ring{position:relative;width:220px;height:220px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:grid;place-content:center}
+.ring .big{font-size:56px;font-weight:700;color:var(--acc)}
+.ring circle{transition:stroke-dashoffset .6s ease}
+.msg{font-weight:700;max-width:26ch}
+.gh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--bg);border-radius:16px;padding:10px 12px}
+.stat .num{font-size:30px;font-weight:700}
+.stat span{display:block;font-size:14px;color:var(--muted);font-weight:600}
+.garden{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.garden i{aspect-ratio:1;border-radius:5px;background:var(--line);display:block}
+.garden i.l1{background:color-mix(in srgb,var(--acc) 30%,var(--card))}
+.garden i.l2{background:color-mix(in srgb,var(--acc) 60%,var(--card))}
+.garden i.l3{background:var(--acc)}
+.garden i.fut{opacity:.45}
+.garden i.today{outline:2px solid var(--ink);outline-offset:1px}
+.garden i.pad{visibility:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:14px;color:var(--muted);font-weight:600}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+section{padding:30px 0 6px}
+.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.blk{border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px;border:2px solid transparent}
+.blk.done{border-color:var(--ink)}
+.blk .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.blk .min{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;white-space:nowrap}
+.blk ul{margin:0;padding-left:20px}
+.blk .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:4px}
+.c-speak{background:var(--main)}.c-listen{background:var(--sky)}.c-vocab{background:var(--mint)}.c-read{background:var(--sun)}
+.c-speak .acc{color:var(--acc)}.c-listen .acc{color:var(--skyd)}.c-vocab .acc{color:var(--mintd)}.c-read .acc{color:var(--sund)}
+button,.btn{font:700 16px Nunito,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:0;cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button.ghost,.btn.ghost{background:var(--card);color:var(--ink)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:active{transform:translateY(1px)}
+.check{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;background:var(--card);color:var(--ink);flex:none}
+.done .check{background:var(--ink);color:var(--bg)}
+.topic{background:var(--card);border-radius:16px;padding:10px 14px;font-size:15px}
+.topic b{display:block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.stop{text-align:center}
+.stop .dot{height:12px;border-radius:999px;background:var(--line);margin-bottom:8px}
+.stop.on .dot{background:var(--acc)}
+.stop .num{font-size:28px;font-weight:700}
+.stop span{display:block;font-size:14px;color:var(--muted);font-weight:600}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.badge{border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;background:var(--line);color:var(--muted)}
+.badge.got{background:var(--sun);color:var(--ink)}
+label{font-weight:700;display:block;margin-bottom:6px}
+input[type=time]{font:600 18px Nunito,sans-serif;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.note{font-size:14px;color:var(--muted);margin-top:10px}
+.form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.tr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lang{display:inline-flex;background:var(--card);border-radius:999px;padding:4px}
+.lang button{min-height:36px;padding:6px 14px;background:none;color:var(--ink)}
+.lang button.on{background:var(--ink);color:var(--bg)}
+.timer{position:fixed;left:50%;transform:translateX(-50%);bottom:88px;width:min(560px,calc(100% - 24px));background:var(--ink);color:var(--bg);border-radius:22px;padding:12px 14px;display:none;align-items:center;gap:12px;box-shadow:0 8px 24px rgb(0 0 0/.18);z-index:20}
+.timer.show{display:flex}
+.timer .num{font-size:30px;font-weight:700;white-space:nowrap}
+.timer .nm{flex:1;font-weight:700;line-height:1.2}
+.timer button{background:var(--bg);color:var(--ink);padding:8px 14px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:10;padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{background:none;color:var(--muted);border-radius:0;flex-direction:column;gap:2px;font-size:13px;padding:8px 2px;min-height:64px;justify-content:center}
+.tabs button svg{width:24px;height:24px}
+.tabs button.on{color:var(--acc)}
+.view{display:none}.view.on{display:block}
+.soon{max-width:640px;margin:40px auto;text-align:center}
+.soon .panel{display:grid;gap:12px;justify-items:center}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s;z-index:30;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1}
+.gcard{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:var(--card);border:2px dashed var(--acc);border-radius:24px;padding:18px 20px;margin-bottom:16px}
+.gcard p{color:var(--muted)}
+.quiz{max-width:680px;margin:0 auto;padding-top:24px;padding-bottom:40px}
+.qbar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:12px 0 20px}
+.qbar i{display:block;height:100%;background:var(--acc);border-radius:999px;transition:width .3s}
+.qcard{background:var(--main);border-radius:28px;padding:clamp(20px,5vw,32px)}
+.qtext{font-family:Fredoka,Nunito,sans-serif;font-size:clamp(22px,5vw,28px);font-weight:600;line-height:1.3;margin:8px 0 18px}
+.opts{display:grid;gap:10px}
+.opts button{background:var(--card);color:var(--ink);justify-content:flex-start;border-radius:18px;font-size:18px;min-height:56px;border:2px solid transparent;text-align:left}
+.opts button.sel{border-color:var(--ink)}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.res .num.big{font-size:64px;color:var(--acc)}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 12px;align-items:center;margin:8px 0}
+.trow .bar{grid-column:1/-1;height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.trow .bar i{display:block;height:100%;background:var(--acc)}
+.trow b{text-align:right;white-space:nowrap}
+.wrong{background:var(--card);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:15px}
+.wrong s{color:var(--muted)}
+.sp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.sp-head h2{margin:0}
+.sp-setup ol{padding-left:22px;margin:8px 0 14px}
+.sp-status{margin-top:12px;font-weight:700;color:var(--acc)}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mode{flex-direction:column;align-items:flex-start;text-align:left;background:var(--card);color:var(--ink);border-radius:20px;padding:16px;min-height:96px;border:2px solid var(--line);gap:4px}
+.mode span{font-weight:600;font-size:14px;color:var(--muted)}
+.mode.sel{border-color:var(--acc);background:var(--main)}
+.speed{display:flex;align-items:center;gap:8px;font-weight:700;margin:0}
+select{font:600 16px Nunito,sans-serif;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.chat{display:flex;flex-direction:column;gap:10px;padding:8px 0 220px}
+.chat.done{padding-bottom:8px}
+.bub{max-width:88%;padding:12px 16px;border-radius:22px;font-size:17px}
+.bub p{margin:0}
+.bub.ai{background:var(--main);align-self:flex-start;border-bottom-left-radius:6px}
+.bub.me{background:var(--ink);color:var(--bg);align-self:flex-end;border-bottom-right-radius:6px}
+.bub.typing{opacity:.7}
+.mini{min-height:34px;padding:4px 12px;font-size:14px;margin-top:6px;background:var(--card);color:var(--ink)}
+.fb{align-self:flex-end;max-width:88%;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;font-size:15px}
+.fb b{display:block;margin-top:6px;color:var(--acc)}
+.fb b:first-child{margin-top:0}
+.fb p{margin:4px 0}
+.fb s{color:var(--muted)}
+.fb span{color:var(--muted)}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:72px;width:min(680px,100%);background:var(--bg);border-top:1px solid var(--line);padding:10px max(16px,4vw) 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;z-index:9}
+.dock .sp-status,.dock .sp-form,.dock>.ghost{grid-column:1/-1;margin:0}
+.mic{width:64px;height:64px;border-radius:50%;padding:0;justify-content:center;background:var(--acc);color:#fff}
+.mic.on{background:#e5484d;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,#e5484d 25%,transparent)}}
+.miclab{font-weight:700}
+.sp-form{display:flex;gap:8px}
+.sp-form input{flex:1;font:16px Nunito,sans-serif;padding:10px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+@media(max-width:600px){.modes{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.mic.on{animation:none}}
+.foot{color:var(--muted);font-size:14px;padding:26px 0}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.blocks,.two{grid-template-columns:minmax(0,1fr)}.ring{width:190px;height:190px}}
+@media(max-width:420px){.stat .num{font-size:24px}.road .num{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.ring circle,.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast" role="status"></div>
+
+<main>
+<div class="view on" id="v-today">
+  <div class="band">
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <h1 id="hello">Chào Nga</h1>
+          <p class="sub" id="today"></p>
+        </div>
+        <div class="tr"><span class="chip" id="countdown"></span><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="vi">VI</button><button type="button" data-lang="en">EN</button></div></div>
+      </div>
+      <div class="hero">
+        <div class="panel ringbox">
+          <div class="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="14"/>
+              <circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="var(--acc)" stroke-width="14" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+            </svg>
+            <div class="in"><span class="num big" id="mins">0</span><span class="sub"><span data-t="s0">/ 120 phút hôm nay</span></span></div>
+          </div>
+          <p class="msg" id="msg"></p>
+        </div>
+        <div class="panel">
+          <div class="gh"><h3><span data-t="s1">Khu vườn học tập</span></h3><span class="sub" style="font-size:14px"><span data-t="s2">Mỗi ô là một ngày, đến hết 31/3/2027</span></span></div>
+          <div class="stats">
+            <div class="stat"><span class="num" id="streak">0</span><span><span data-t="s3">ngày liên tiếp</span></span></div>
+            <div class="stat"><span class="num" id="best">0</span><span><span data-t="s4">chuỗi dài nhất</span></span></div>
+            <div class="stat"><span class="num" id="hours">0</span><span><span data-t="s5">giờ đã học</span></span></div>
+          </div>
+          <div class="garden" id="garden" aria-label="Lịch học từng ngày"></div>
+          <div class="legend"><span><b style="background:var(--line)"></b><span data-t="s6">Chưa học</span></span><span><b style="background:color-mix(in srgb,var(--acc) 30%,var(--card))"></b><span data-t="s7">Dưới 1 tiếng</span></span><span><b style="background:color-mix(in srgb,var(--acc) 60%,var(--card))"></b><span data-t="s8">1 tiếng trở lên</span></span><span><b style="background:var(--acc)"></b><span data-t="s9">Đủ 2 tiếng</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section>
+      <h2><span data-t="s10">Kế hoạch hôm nay</span></h2>
+      <div id="gslot"></div>
+      <div class="blocks" id="blocks"></div>
+    </section>
+
+    <section class="two">
+      <div class="panel">
+        <h3><span data-t="s11">Lộ trình tới 6.5</span></h3>
+        <p class="note" style="margin:6px 0 14px"><span data-t="s12">Cuối tháng 1 làm bài test để xem tốc độ tiến bộ, rồi mới chốt ngày thi.</span></p>
+        <div class="road" id="road"></div>
+        <div class="badges" id="badges"></div>
+      </div>
+      <div class="panel">
+        <h3><span data-t="s13">Nhắc học mỗi ngày</span></h3>
+        <p class="note" style="margin:6px 0 14px"><span data-t="s14">Chọn giờ bạn thường rảnh. App sẽ nhắc bạn vào giờ này.</span></p>
+        <form class="form" id="remindForm">
+          <div><label for="remindTime"><span data-t="s15">Giờ học</span></label><input type="time" id="remindTime" value="20:00"></div>
+          <button type="submit"><span data-t="s16">Bật nhắc nhở</span></button>
+          <a class="btn ghost" id="calLink" href="#" target="_blank" rel="noopener"><span data-t="s17">Thêm vào Google Calendar</span></a>
+        </form>
+        <p class="note" id="remindNote"><span data-t="s18">Thông báo trên điện thoại hoạt động khi app được cài vào màn hình chính. Lịch Google thì dùng được ngay.</span></p>
+      </div>
+    </section>
+    <p class="foot"><span data-t="s19">Dữ liệu học được lưu ngay trên trình duyệt của máy bạn đang dùng.</span></p>
+  </div>
+</div>
+
+<div class="view" id="v-test"><div class="wrap quiz" id="quiz"></div></div>
+<div class="view" id="v-speak"><div class="wrap quiz"><div id="speakRoot"></div></div></div>
+<div class="view" id="v-vocab"><div class="wrap soon"><div class="panel"><h2><span data-t="s23">Từ vựng</span></h2><p><span data-t="s24">Flashcard từ vựng IELTS, ôn lại đúng lúc bạn sắp quên. Từ mới gặp khi nói với AI cũng tự vào đây.</span></p><p class="note"><span data-t="s29">Phần này sẽ làm ở bước 3.</span></p></div></div></div>
+<div class="view" id="v-listen"><div class="wrap soon"><div class="panel"><h2><span data-t="s25">Luyện nghe</span></h2><p><span data-t="s26">Nghe và chép chính tả, từ câu ngắn đến đoạn dài, có chấm điểm từng từ.</span></p><p class="note"><span data-t="s29">Phần này sẽ làm ở bước 3.</span></p></div></div></div>
+<div class="view" id="v-me"><div class="wrap soon"><div class="panel"><h2><span data-t="s27">Tiến độ</span></h2><p><span data-t="s28">Bài test nhỏ hằng tuần và biểu đồ band điểm của bạn theo thời gian.</span></p><p class="note"><span data-t="s30">Phần này sẽ làm ở bước 4.</span></p></div></div></div>
+</main>
+
+<div class="timer" id="timer" aria-live="polite">
+  <span class="num" id="tClock">40:00</span>
+  <span class="nm" id="tName"></span>
+  <button type="button" id="tPause">Tạm dừng</button>
+  <button type="button" id="tDone">Xong</button>
+</div>
+
+<nav class="tabs" aria-label="Mục chính">
+  <button type="button" class="on" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span data-t="s31">Hôm nay</span></button>
+  <button type="button" data-v="speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span data-t="s32">Luyện nói</span></button>
+  <button type="button" data-v="vocab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 013 3v11"/></svg><span data-t="s33">Từ vựng</span></button>
+  <button type="button" data-v="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg><span data-t="s34">Luyện nghe</span></button>
+  <button type="button" data-v="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="s35">Tiến độ</span></button>
+</nav>
+
+<script>
+{
+const START='2026-12-08',END='2027-03-31',KEY='nga-ielts-v1';
+const BLOCKS=[
+ {id:'speak',min:40,c:'c-speak',name:{vi:'Nói',en:'Speaking'},tasks:{vi:['Luyện phát âm 10 phút: nghe và nhại lại (shadowing) một đoạn audio ngắn','Trả lời 3 câu hỏi chủ đề hôm nay, mỗi câu 30 đến 60 giây','Ghi âm, nghe lại và nói lại lần 2 tốt hơn'],en:['10 minutes of pronunciation: shadow a short audio clip',"Answer today's 3 topic questions, 30 to 60 seconds each",'Record yourself, listen back and say it again better']}},
+ {id:'listen',min:30,c:'c-listen',name:{vi:'Nghe',en:'Listening'},tasks:{vi:['Nghe và chép chính tả một bài ngắn (6 Minute English hoặc bài Dictation dễ trên DOL)','Đọc lại lời thoại, đánh dấu chỗ nghe sai và chỗ đoán bừa','Ghi 5 từ mới vào sổ từ vựng'],en:['Listen and write down a short audio (6 Minute English or an easy DOL dictation)','Read the transcript, mark what you misheard or guessed','Add 5 new words to your vocabulary notebook']},link:{vi:'Mở 6 Minute English',en:'Open 6 Minute English',url:'https://www.bbc.co.uk/learningenglish/english/features/6-minute-english'},link2:{vi:'Mở DOL Academy',en:'Open DOL Academy',url:'https://dolacademy.vn/'}},
+ {id:'vocab',min:25,c:'c-vocab',name:{vi:'Từ vựng',en:'Vocabulary'},tasks:{vi:['Học 10 từ mới về chủ đề hôm nay','Đặt mỗi từ vào một câu nói về chính bạn'],en:["Learn 10 new words about today's topic",'Use each word in a sentence about yourself']}},
+ {id:'read',min:25,c:'c-read',name:{vi:'Đọc và viết',en:'Reading and writing'},tasks:{vi:['Đọc một bài Reading ngắn và làm câu hỏi của một dạng bài','Rút bảng từ đồng nghĩa giữa câu hỏi và bài đọc','Viết 5 câu về chủ đề hôm nay, dùng từ mới vừa học'],en:['Read one short Reading text and answer one question type','List the synonyms between the questions and the text',"Write 5 sentences on today's topic using your new words"]}}
+];
+const TOPICS=[
+ ['Hometown',['Where is your hometown?','What do you like most about it?','Has it changed much in recent years?']],
+ ['Food',['What is your favourite food?','Do you like cooking?','Is there any food you did not like as a child?']],
+ ['Work or study',['Do you work or are you a student?','Why did you choose this job or subject?','What do you find difficult about it?']],
+ ['Weather',['What is the weather like where you live?','Which season do you like best?','Does the weather change your mood?']],
+ ['Free time',['What do you do in your free time?','Do you prefer staying in or going out?','Did you have the same hobbies as a child?']],
+ ['Music',['What kind of music do you like?','When do you usually listen to music?','Have you ever learned an instrument?']],
+ ['Shopping',['Do you like shopping?','Do you prefer shopping online or in shops?','What was the last thing you bought?']],
+ ['Friends',['Do you have many friends?','What do you usually do with your friends?','Is it easy to make new friends?']],
+ ['Travel',['Do you like travelling?','Where did you go on your last trip?','Where would you like to visit in the future?']],
+ ['Phones',['How often do you use your phone?','What apps do you use most?','Could you live without your phone for a day?']]
+];
+const T={
+ vi:{msgs:['Bắt đầu bằng khối Nói nhé, 40 phút thôi!','Khởi đầu tốt rồi, làm thêm một khối nữa nào.','Hơn nửa chặng đường rồi, cố lên!','Sắp xong rồi, còn một khối cuối!','Tuyệt vời, hôm nay bạn đã học trọn 2 tiếng!'],
+  badges:['3 ngày liền','1 tuần','2 tuần','30 ngày','60 ngày','100 ngày','Ngày trọn 2 tiếng'],
+  days:['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'],
+  hello:['Chào buổi sáng','Chào buổi trưa','Chào buổi chiều','Chào buổi tối'],
+  left:n=>'Còn '+n+' ngày tới mục tiêu 6.5',over:'Đã tới mốc tháng 4',min:'phút',topic:'Chủ đề hôm nay: ',done:'Đã xong, giỏi lắm!',start:'Bắt đầu bấm giờ',mark:'Đánh dấu xong ',
+  road:['Hôm nay','31/1: chốt ngày thi','Mục tiêu'],testShort:'Test',full:'Trọn 2 tiếng hôm nay, bạn tuyệt lắm!',blk:(n,m)=>'Xong khối '+n+', thêm '+m+' phút!',
+  studying:'Đang học: ',pause:'Tạm dừng',resume:'Tiếp tục',finish:'Xong',on:t=>'Đã bật nhắc nhở lúc '+t+' mỗi ngày.',onT:'Đã bật nhắc nhở',
+  noNotif:'Ở bản xem thử này chưa gửi được thông báo. Khi cài app lên điện thoại, nhắc nhở sẽ chạy. Trong lúc chờ, bạn bấm "Thêm vào Google Calendar" nhé.',
+  gTitle:'Bài test ngữ pháp 10 phút',gDesc:'20 câu, từ dễ đến khó. Giúp app biết bạn hổng chỗ nào để xếp lịch ôn.',gBtn:'Làm bài test',gDone:(s,l)=>'Ngữ pháp: '+s+'/20 câu đúng, trình độ khoảng '+l+'.',gRedo:'Làm lại',gView:'Xem kết quả',qOf:(i,n)=>'Câu '+i+' / '+n,qHint:'Chọn đáp án đúng để điền vào chỗ trống.',prev:'Câu trước',next:'Câu tiếp',submit:'Nộp bài',back:'Về trang chính',score:'câu đúng',level:'Trình độ ngữ pháp khoảng ',byTopic:'Kết quả theo chủ điểm',review:'Các câu cần xem lại',right:'Đáp án đúng: ',allGood:'Bạn làm đúng hết, ngữ pháp nền tảng khá vững!',adv:s=>s<15?'App đã thêm 15 phút ôn ngữ pháp vào khối Đọc và viết, bắt đầu với chủ điểm yếu nhất.':'Ngữ pháp nền tảng ổn. App không thêm giờ ôn ngữ pháp.',gTask:x=>'Ôn ngữ pháp 15 phút: '+x,
+  cal:'Học IELTS 2 tiếng',calD:'Nói 40 phút, Nghe 30 phút, Từ vựng 25 phút, Đọc và viết 25 phút.',dec:','},
+ en:{msgs:['Start with Speaking, just 40 minutes!','Good start, one more block.','Over halfway there, keep going!','Almost done, one block left!',"Amazing, you've studied the full 2 hours today!"],
+  badges:['3 days in a row','1 week','2 weeks','30 days','60 days','100 days','Full 2-hour day'],
+  days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+  hello:['Good morning','Good afternoon','Good afternoon','Good evening'],
+  left:n=>n+' days to your 6.5 goal',over:'April milestone reached',min:'min',topic:"Today's topic: ",done:'Done, well done!',start:'Start timer',mark:'Mark done: ',
+  road:['Today','31 Jan: pick exam date','Goal'],testShort:'Test',full:'Full 2 hours today, you are amazing!',blk:(n,m)=>n+' done, +'+m+' minutes!',
+  studying:'Studying: ',pause:'Pause',resume:'Resume',finish:'Done',on:t=>'Reminder set for '+t+' every day.',onT:'Reminder on',
+  noNotif:'This preview cannot send notifications yet. Once the app is installed on your phone, reminders will work. Meanwhile, use "Add to Google Calendar".',
+  gTitle:'10-minute grammar test',gDesc:'20 questions, easy to hard. It shows the app where your gaps are so it can plan your review.',gBtn:'Take the test',gDone:(s,l)=>'Grammar: '+s+'/20 correct, about level '+l+'.',gRedo:'Retake',gView:'See results',qOf:(i,n)=>'Question '+i+' of '+n,qHint:'Choose the answer that fills the gap.',prev:'Previous',next:'Next',submit:'Submit',back:'Back to home',score:'correct',level:'Grammar level about ',byTopic:'Results by topic',review:'Questions to review',right:'Correct answer: ',allGood:'All correct, your grammar basics are solid!',adv:s=>s<15?'The app added 15 minutes of grammar review to Reading and writing, starting with your weakest topic.':'Your grammar basics are fine. No extra grammar time added.',gTask:x=>'Grammar review, 15 min: '+x,
+  cal:'IELTS study, 2 hours',calD:'Speaking 40 min, Listening 30 min, Vocabulary 25 min, Reading and writing 25 min.',dec:'.'}
+};
+const BADGE_N=[3,7,14,30,60,100];
+
+
+const GT={tense:{vi:'Các thì cơ bản',en:'Basic tenses'},art:{vi:'Mạo từ a, an, the',en:'Articles a, an, the'},prep:{vi:'Giới từ chỉ thời gian',en:'Prepositions of time'},comp:{vi:'So sánh hơn và nhất',en:'Comparatives and superlatives'},modal:{vi:'Động từ khuyết thiếu và lượng từ',en:'Modals and quantifiers'},cond:{vi:'Câu điều kiện',en:'Conditionals'},pass:{vi:'Bị động và mệnh đề quan hệ',en:'Passive and relative clauses'}};
+const QS=[
+ ['tense','She ___ to work by bus every day.',['go','goes','going','is go'],1],
+ ['tense','___ you like coffee?',['Does','Do','Are','Is'],1],
+ ['tense','Look! The children ___ in the garden.',['play','plays','are playing','played'],2],
+ ['tense','I ___ my grandmother last weekend.',['visit','visited','have visited','am visiting'],1],
+ ['tense',"She didn't ___ the email yesterday.",['send','sent','sends','sending'],0],
+ ['tense','I have ___ in Hanoi since 2020.',['live','lived','living','lives'],1],
+ ['tense','___ you ever been to Japan?',['Did','Have','Has','Were'],1],
+ ['tense','Look at those dark clouds. It ___ rain.',['is going to','will to','goes to','rains'],0],
+ ['art','I saw ___ elephant at the zoo.',['a','an','the','no article'],1],
+ ['art','___ sun rises in the east.',['A','An','The','No article'],2],
+ ['prep','My birthday is ___ May.',['on','at','in','by'],2],
+ ['prep',"The meeting starts ___ 9 o'clock.",['in','on','at','for'],2],
+ ['comp','This book is ___ than that one.',['interesting','more interesting','most interesting','interestinger'],1],
+ ['comp','He is the ___ student in the class.',['tall','taller','tallest','most tall'],2],
+ ['modal',"You ___ wear a seatbelt. It's the law.",['must','can','might','would'],0],
+ ['modal','How ___ water do you drink every day?',['many','much','few','lot'],1],
+ ['cond','If it rains tomorrow, we ___ at home.',['stay','will stay','stayed','would stayed'],1],
+ ['cond','If I ___ rich, I would travel the world.',['am','were','will be','have been'],1],
+ ['pass','English ___ in many countries.',['speaks','is spoken','is speaking','spoke'],1],
+ ['pass','The woman ___ lives next door is a doctor.',['which','who','whose','where'],1]
+];
+let Q={i:0,a:[],done:false};
+const levelOf=s=>s<=8?'A1':s<=14?'A2':s<=17?'B1':'B1+';
+function showView(v){document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));window.scrollTo(0,0)}
+function gslot(){
+  const t=L(),g=S.grammar;
+  $('gslot').innerHTML='<div class="gcard"><div><h3>'+t.gTitle+'</h3><p>'+(g?t.gDone(g.score,levelOf(g.score)):t.gDesc)+'</p></div><div class="row" style="display:flex;gap:10px;flex-wrap:wrap">'+(g?'<button type="button" class="ghost" data-quiz="view">'+t.gView+'</button><button type="button" data-quiz="start">'+t.gRedo+'</button>':'<button type="button" data-quiz="start">'+t.gBtn+'</button>')+'</div></div>';
+}
+function quizUI(){
+  const t=L(),n=QS.length;
+  if(Q.done&&S.grammar){
+    const g=S.grammar,by={};
+    QS.forEach((q,i)=>{by[q[0]]=by[q[0]]||[0,0];by[q[0]][1]++;if(g.ans[i]===q[3])by[q[0]][0]++});
+    const wrong=QS.map((q,i)=>[q,i]).filter(([q,i])=>g.ans[i]!==q[3]);
+    $('quiz').innerHTML='<div class="qcard res"><h2>'+t.gTitle+'</h2><p><span class="num big">'+g.score+'</span> / 20 '+t.score+'</p><p style="font-weight:700;margin:6px 0 14px">'+t.level+levelOf(g.score)+'. '+t.adv(g.score)+'</p></div>'+
+    '<div class="panel" style="margin-top:16px"><h3>'+t.byTopic+'</h3>'+Object.keys(by).map(k=>'<div class="trow"><span>'+GT[k][S.lang]+'</span><b>'+by[k][0]+'/'+by[k][1]+'</b><div class="bar"><i style="width:'+(100*by[k][0]/by[k][1])+'%"></i></div></div>').join('')+'</div>'+
+    '<div class="panel" style="margin-top:16px"><h3>'+t.review+'</h3>'+(wrong.length?wrong.map(([q,i])=>'<div class="wrong">'+q[1].replace('___','<b>'+q[2][q[3]]+'</b>')+'<br><span>'+t.right+q[2][q[3]]+(g.ans[i]!=null?' · <s>'+q[2][g.ans[i]]+'</s>':'')+'</span></div>').join(''):'<p>'+t.allGood+'</p>')+'</div>'+
+    '<div class="qnav"><button type="button" class="ghost" data-quiz="start">'+t.gRedo+'</button><button type="button" data-quiz="home">'+t.back+'</button></div>';
+    return;
+  }
+  const q=QS[Q.i];
+  $('quiz').innerHTML='<p class="sub">'+t.qOf(Q.i+1,n)+'</p><div class="qbar"><i style="width:'+(100*Q.i/n)+'%"></i></div>'+
+   '<div class="qcard"><p class="note" style="margin:0">'+t.qHint+'</p><p class="qtext">'+q[1].replace('___','_____')+'</p><div class="opts">'+q[2].map((o,j)=>'<button type="button" data-opt="'+j+'" class="'+(Q.a[Q.i]===j?'sel':'')+'">'+String.fromCharCode(65+j)+'. '+o+'</button>').join('')+'</div></div>'+
+   '<div class="qnav"><button type="button" class="ghost" data-quiz="prev"'+(Q.i?'':' disabled')+'>'+t.prev+'</button>'+(Q.i===n-1?'<button type="button" data-quiz="submit"'+(Q.a.filter(x=>x!=null).length===n?'':' disabled')+'>'+t.submit+'</button>':'<button type="button" data-quiz="next"'+(Q.a[Q.i]!=null?'':' disabled')+'>'+t.next+'</button>')+'</div>';
+}
+function quizAct(k){
+  if(k==='start'){Q={i:0,a:[],done:false};showView('test');quizUI()}
+  else if(k==='view'){Q.done=true;showView('test');quizUI()}
+  else if(k==='home'){showView('today')}
+  else if(k==='prev'&&Q.i>0){Q.i--;quizUI()}
+  else if(k==='next'&&Q.i<QS.length-1){Q.i++;quizUI()}
+  else if(k==='submit'){
+    const score=QS.reduce((a,q,i)=>a+(Q.a[i]===q[3]?1:0),0);
+    const miss={};QS.forEach((q,i)=>{if(Q.a[i]!==q[3])miss[q[0]]=(miss[q[0]]||0)+1});
+    const weak=Object.keys(miss).sort((a,b)=>miss[b]/QS.filter(q=>q[0]===b).length-miss[a]/QS.filter(q=>q[0]===a).length);
+    S.grammar={score,weak,ans:Q.a.slice(),date:ymd(new Date())};Q.done=true;save();render();showView('test');quizUI();
+  }
+}
+const STAT_VI={"s0": "/ 120 phút hôm nay", "s1": "Khu vườn học tập", "s2": "Mỗi ô là một ngày, đến hết 31/3/2027", "s3": "ngày liên tiếp", "s4": "chuỗi dài nhất", "s5": "giờ đã học", "s6": "Chưa học", "s7": "Dưới 1 tiếng", "s8": "1 tiếng trở lên", "s9": "Đủ 2 tiếng", "s10": "Kế hoạch hôm nay", "s11": "Lộ trình tới 6.5", "s12": "Cuối tháng 1 làm bài test để xem tốc độ tiến bộ, rồi mới chốt ngày thi.", "s13": "Nhắc học mỗi ngày", "s14": "Chọn giờ bạn thường rảnh. App sẽ nhắc bạn vào giờ này.", "s15": "Giờ học", "s16": "Bật nhắc nhở", "s17": "Thêm vào Google Calendar", "s18": "Thông báo trên điện thoại hoạt động khi app được cài vào màn hình chính. Lịch Google thì dùng được ngay.", "s19": "Dữ liệu học được lưu ngay trên trình duyệt của máy bạn đang dùng.", "s20": "Luyện nói với AI", "s21": "Bạn nói bằng giọng, AI trả lời như bạn bè hoặc giám khảo Speaking Part 1, 2, 3, rồi chỉ ra lỗi và gợi ý câu hay hơn.", "s22": "Phần này đang được làm ở bước 2.", "s23": "Từ vựng", "s24": "Flashcard từ vựng IELTS, ôn lại đúng lúc bạn sắp quên. Từ mới gặp khi nói với AI cũng tự vào đây.", "s25": "Luyện nghe", "s26": "Nghe và chép chính tả, từ câu ngắn đến đoạn dài, có chấm điểm từng từ.", "s27": "Tiến độ", "s28": "Bài test nhỏ hằng tuần và biểu đồ band điểm của bạn theo thời gian.", "s29": "Phần này sẽ làm ở bước 3.", "s30": "Phần này sẽ làm ở bước 4.", "s31": "Hôm nay", "s32": "Luyện nói", "s33": "Từ vựng", "s34": "Luyện nghe", "s35": "Tiến độ"},STAT_EN={"s0": "/ 120 minutes today", "s1": "Study garden", "s2": "One square per day, until 31 March 2027", "s3": "days in a row", "s4": "longest streak", "s5": "hours studied", "s6": "No study", "s7": "Under 1 hour", "s8": "1 hour or more", "s9": "Full 2 hours", "s10": "Today's plan", "s11": "Road to 6.5", "s12": "At the end of January you take a test to see your pace, then pick your exam date.", "s13": "Daily reminder", "s14": "Pick a time you are usually free. The app will remind you then.", "s15": "Study time", "s16": "Turn on reminder", "s17": "Add to Google Calendar", "s18": "Phone notifications work once the app is added to your home screen. Google Calendar works right away.", "s19": "Your study data is saved in the browser on this device.", "s20": "Speaking with AI", "s21": "You speak out loud and the AI answers like a friend or a Speaking Part 1, 2, 3 examiner, then points out mistakes and suggests better sentences.", "s22": "This part is being built in step 2.", "s23": "Vocabulary", "s24": "IELTS vocabulary flashcards, reviewed just before you forget. New words from AI chats are added here too.", "s25": "Listening", "s26": "Listen and write what you hear, from short sentences to long passages, scored word by word.", "s27": "Progress", "s28": "A small weekly test and a chart of your band score over time.", "s29": "This part comes in step 3.", "s30": "This part comes in step 4.", "s31": "Today", "s32": "Speaking", "s33": "Vocabulary", "s34": "Listening", "s35": "Progress"};
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const dayDiff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+
+let S={days:{},remind:'20:00',timer:null,bestStreak:0,lang:'vi',note:''};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const L=()=>T[S.lang]||T.vi;
+function applyLang(){const D=S.lang==='en'?STAT_EN:STAT_VI;document.documentElement.lang=S.lang;document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=D[el.dataset.t]||el.textContent});document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===S.lang);b.setAttribute('aria-pressed',b.dataset.lang===S.lang)});$('tDone').textContent=L().finish}
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),2600)};
+const minsOf=key=>{const d=S.days[key]||{};return BLOCKS.reduce((a,b)=>a+(d[b.id]?b.min:0),0)};
+
+function streaks(){
+  const today=ymd(new Date());
+  let cur=0,d=new Date();
+  if(minsOf(today)<60)d=addDays(d,-1);
+  while(minsOf(ymd(d))>=60){cur++;d=addDays(d,-1)}
+  let best=0,run=0;
+  const keys=Object.keys(S.days).sort();
+  if(keys.length){for(let x=parse(keys[0]);ymd(x)<=today;x=addDays(x,1)){if(minsOf(ymd(x))>=60){run++;best=Math.max(best,run)}else run=0}}
+  return {cur,best:Math.max(best,S.bestStreak||0)};
+}
+
+function render(){
+  const now=new Date(),today=ymd(now);
+  const t=L();applyLang();
+  const wd=t.days[now.getDay()];
+  $('today').textContent=wd+', '+(S.lang==='en'?now.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):now.getDate()+'/'+(now.getMonth()+1)+'/'+now.getFullYear());
+  const h=now.getHours();
+  $('hello').textContent=t.hello[h<11?0:h<14?1:h<18?2:3]+', Nga';
+  const left=dayDiff(today,END);
+  $('countdown').textContent=left>=0?t.left(left):t.over;
+
+  const m=minsOf(today),done=BLOCKS.filter(b=>(S.days[today]||{})[b.id]).length;
+  $('mins').textContent=m;
+  $('arc').style.strokeDashoffset=314.16*(1-Math.min(m,120)/120);
+  $('msg').textContent=t.msgs[done];
+
+  const st=streaks();S.bestStreak=st.best;
+  $('streak').textContent=st.cur;$('best').textContent=st.best;
+  const total=Object.keys(S.days).reduce((a,k)=>a+minsOf(k),0);
+  $('hours').textContent=(Math.round(total/6)/10).toString().replace('.',t.dec);
+
+  const s=parse(START),cells=[];
+  for(let i=0;i<s.getDay();i++)cells.push('<i class="pad"></i>');
+  for(let x=s;ymd(x)<=END;x=addDays(x,1)){
+    const k=ymd(x),v=minsOf(k);
+    const lv=v>=120?'l3':v>=60?'l2':v>0?'l1':'';
+    cells.push('<i class="'+lv+(k>today?' fut':'')+(k===today?' today':'')+'" title="'+x.getDate()+'/'+(x.getMonth()+1)+': '+v+' '+t.min+'"></i>');
+  }
+  $('garden').innerHTML=cells.join('');
+
+  const topic=TOPICS[((dayDiff(START,today)%TOPICS.length)+TOPICS.length)%TOPICS.length];
+  const dd=S.days[today]||{};
+  $('blocks').innerHTML=BLOCKS.map(b=>{
+    const on=!!dd[b.id];
+    return '<article class="blk '+b.c+(on?' done':'')+'">'+
+      '<div class="hd"><div><h3>'+b.name[S.lang]+'</h3><span class="min acc">'+b.min+' '+t.min+'</span></div>'+
+      '<button type="button" class="check" data-check="'+b.id+'" aria-pressed="'+on+'" aria-label="'+t.mark+b.name[S.lang]+'">'+(on?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>':'')+'</button></div>'+
+      (b.id==='speak'?'<div class="topic"><b>'+t.topic+topic[0]+'</b>'+topic[1].join('<br>')+'</div>':'')+
+      '<ul>'+(b.id==='read'&&S.grammar&&S.grammar.score<15?[t.gTask(GT[S.grammar.weak[0]||'tense'][S.lang])]:[]).concat(b.tasks[S.lang]).map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
+      '<div class="row">'+(on?'<span class="min">'+t.done+'</span>':'<button type="button" data-start="'+b.id+'">'+t.start+'</button>')+
+      [b.link,b.link2].filter(Boolean).map(l=>'<a class="btn ghost" href="'+l.url+'" target="_blank" rel="noopener">'+l[S.lang]+'</a>').join('')+'</div></article>';
+  }).join('');
+
+  const road=['3.0',t.testShort,'6.5'].map((x,i)=>[x,t.road[i]]);
+  const passed=dayDiff(START,today);
+  $('road').innerHTML=road.map((r,i)=>'<div class="stop'+(i===0||(i===1&&passed>=54)||(i===2&&passed>=113)?' on':'')+'"><div class="dot"></div><span class="num">'+r[0]+'</span><span>'+r[1]+'</span></div>').join('');
+  $('badges').innerHTML=BADGE_N.map((n,i)=>'<span class="badge'+(st.best>=n?' got':'')+'">'+t.badges[i]+'</span>').join('')+
+    '<span class="badge'+(Object.keys(S.days).some(k=>minsOf(k)>=120)?' got':'')+'">'+t.badges[6]+'</span>';
+  if(S.note)$('remindNote').textContent=S.note==='on'?t.on(S.remind):t.noNotif;
+
+  gslot();if($('v-test').classList.contains('on'))quizUI();
+  if(window.APP&&APP.onRender)APP.onRender();
+  $('remindTime').value=S.remind;
+  calLink();
+  save();
+}
+
+function calLink(){
+  const [hh,mm]=S.remind.split(':').map(Number);
+  const d=new Date();d.setHours(hh,mm,0,0);
+  const f=x=>x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())+'T'+pad(x.getHours())+pad(x.getMinutes())+'00';
+  const e=new Date(d.getTime()+120*60000);
+  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Bangkok';
+  $('calLink').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(L().cal)+'&dates='+f(d)+'/'+f(e)+'&ctz='+encodeURIComponent(tz)+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY;UNTIL=20270401T000000Z')+'&details='+encodeURIComponent(L().calD);
+}
+
+function setDone(id,val){
+  const k=ymd(new Date());S.days[k]=S.days[k]||{};
+  S.days[k][id]=val;
+  render();
+  if(val){const m=minsOf(k),b=BLOCKS.find(x=>x.id===id);toast(m>=120?L().full:L().blk(b.name[S.lang],b.min))}
+}
+
+let tick=null;
+function timerUI(){
+  const t=S.timer;
+  if(!t){$('timer').classList.remove('show');clearInterval(tick);tick=null;return}
+  const b=BLOCKS.find(x=>x.id===t.id);
+  const used=t.used+(t.run?Date.now()-t.run:0);
+  const rem=Math.max(0,b.min*60000-used);
+  $('tClock').textContent=pad(Math.floor(rem/60000))+':'+pad(Math.floor(rem%60000/1000));
+  $('tName').textContent=L().studying+b.name[S.lang];
+  $('tPause').textContent=t.run?L().pause:L().resume;
+  $('timer').classList.add('show');
+  if(rem===0){S.timer=null;setDone(b.id,true);timerUI();return}
+  if(!tick)tick=setInterval(timerUI,1000);
+}
+
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-check]');
+  if(c){const id=c.dataset.check,k=ymd(new Date());setDone(id,!((S.days[k]||{})[id]));if(S.timer&&S.timer.id===id){S.timer=null;timerUI()}return}
+  const s=e.target.closest('[data-start]');
+  if(s){S.timer={id:s.dataset.start,used:0,run:Date.now()};save();timerUI();return}
+  const qz=e.target.closest('[data-quiz]');
+  if(qz){if(!qz.disabled)quizAct(qz.dataset.quiz);return}
+  const op=e.target.closest('[data-opt]');
+  if(op){Q.a[Q.i]=+op.dataset.opt;quizUI();if(Q.i<QS.length-1)setTimeout(()=>{if(Q.a[Q.i]!=null&&!Q.done){Q.i++;quizUI()}},350);return}
+  const lg=e.target.closest('[data-lang]');
+  if(lg){S.lang=lg.dataset.lang;render();timerUI();return}
+  const v=e.target.closest('[data-v]');
+  if(v){showView(v.dataset.v)}
+});
+$('tPause').addEventListener('click',()=>{const t=S.timer;if(!t)return;if(t.run){t.used+=Date.now()-t.run;t.run=0}else t.run=Date.now();save();timerUI()});
+$('tDone').addEventListener('click',()=>{const t=S.timer;if(!t)return;S.timer=null;setDone(t.id,true);timerUI()});
+$('remindTime').addEventListener('change',e=>{S.remind=e.target.value||'20:00';save();calLink()});
+$('remindForm').addEventListener('submit',async e=>{
+  e.preventDefault();S.remind=$('remindTime').value||'20:00';save();calLink();
+  try{
+    if(!('Notification' in window))throw 0;
+    const p=await Notification.requestPermission();
+    if(p!=='granted')throw 0;
+    S.note='on';save();render();toast(L().onT);
+  }catch(err){S.note='no';save();render()}
+});
+
+window.APP={S,save,L,ymd,setDone,toast,topic:()=>TOPICS[((dayDiff(START,ymd(new Date()))%TOPICS.length)+TOPICS.length)%TOPICS.length],onRender:null};
+render();timerUI();
+setInterval(()=>{if(!S.timer)render()},60000);
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+<script src="speak.js"></script>
+</body>
+</html>
