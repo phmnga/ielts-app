@@ -310,6 +310,7 @@ textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 .lkres{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.lkres p{margin:6px 0}
 #lkWrap{margin-bottom:16px}
 .wmodel{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.wmodel p{margin:0 0 10px}
+.gtabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.gtabs .gon{background:var(--acc);color:#fff}
 </style>
 </head>
 <body>
@@ -378,6 +379,7 @@ textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
     <p class="foot"><span data-t="s19">Dữ liệu học được lưu ngay trên trình duyệt của máy bạn đang dùng.</span></p>
   </div>
 </div>
+<div class="view" id="v-grammar"><div class="wrap quiz wide"><div id="gramRoot"></div></div></div>
 <div class="view" id="v-test"><div class="wrap quiz" id="quiz"></div></div>
 <div class="view" id="v-speak"><div class="wrap quiz"><div id="speakRoot"></div></div></div>
 <div class="view" id="v-listen"><div class="wrap quiz"><div id="listenRoot"></div></div></div>
@@ -460,7 +462,7 @@ const levelOf=s=>s<=8?'A1':s<=14?'A2':s<=17?'B1':'B1+';
 function showView(v){document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));window.scrollTo(0,0)}
 function gslot(){
   const t=L(),g=S.grammar;
-  $('gslot').innerHTML='<div class="gcard"><div><h3>'+t.gTitle+'</h3><p>'+(g?t.gDone(g.score,levelOf(g.score)):t.gDesc)+'</p></div><div class="row" style="display:flex;gap:10px;flex-wrap:wrap">'+(g?'<button type="button" class="ghost" data-quiz="view">'+t.gView+'</button><button type="button" data-quiz="start">'+t.gRedo+'</button>':'<button type="button" data-quiz="start">'+t.gBtn+'</button>')+'</div></div>';
+  $('gslot').innerHTML='<div class="gcard"><div><h3>'+t.gTitle+'</h3><p>'+(g?t.gDone(g.score,levelOf(g.score)):t.gDesc)+'</p></div><div class="row" style="display:flex;gap:10px;flex-wrap:wrap">'+'<button type="button" class="ghost" data-v="grammar">'+(S.lang==='en'?'Grammar course':'Khóa ngữ pháp')+'</button>'+(g?'<button type="button" class="ghost" data-quiz="view">'+t.gView+'</button><button type="button" data-quiz="start">'+t.gRedo+'</button>':'<button type="button" data-quiz="start">'+t.gBtn+'</button>')+'</div></div>';
 }
 function quizUI(){
   const t=L(),n=QS.length;
@@ -651,6 +653,8 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hos
 <script src="listen-ielts.js"></script>
 <script src="write.js"></script>
 <script src="tips.js"></script>
+<script src="grammar-data.js"></script>
+<script src="grammar.js"></script>
 <script src="sync.js"></script>
 </body>
 </html>

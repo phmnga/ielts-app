@@ -9,7 +9,7 @@ const TX={vi:{title:'Đồng bộ giữa các máy',desc:'Đăng nhập Google �
 const t=()=>TX[A.S.lang]||TX.vi;
 let lastSig='',user=null,status='',timer=null,unsub=null,db=null,auth=null,applying=false;
 
-const KEYS=['days','remind','lang','bestStreak','grammar','speak','words','ai','note','lessons','write','wcharts','tips'];
+const KEYS=['days','remind','lang','bestStreak','grammar','speak','words','ai','note','lessons','write','wcharts','tips','gram'];
 function pack(){const o={};KEYS.forEach(k=>{if(A.S[k]!==undefined)o[k]=A.S[k]});o.updated=Date.now();return JSON.parse(JSON.stringify(o))}
 function merge(L,R){
   if(!R)return L;
@@ -21,6 +21,7 @@ function merge(L,R){
   out.speak=uniq(L.speak,R.speak,s=>s.date+'|'+s.mode+'|'+s.overall+'|'+s.turns);
   out.write=uniq(L.write,R.write,w=>w.date+'|'+w.prompt+'|'+w.overall+'|'+w.words).slice(-60);
   out.tips={};[L.tips,R.tips].forEach(o=>Object.entries(o||{}).forEach(([k,v])=>{out.tips[k]=Math.max(out.tips[k]||0,v||0)}));
+  out.gram={};[L.gram,R.gram].forEach(o=>Object.entries(o||{}).forEach(([id,v])=>{const c=out.gram[id]=out.gram[id]||{};Object.entries(v||{}).forEach(([k,n])=>{c[k]=Math.max(c[k]||0,n||0)})}));
   out.wcharts=uniq(L.wcharts,R.wcharts,c=>c.id).slice(-10);
   out.words=uniq(L.words,R.words,w=>String(w.word).toLowerCase());
   const g=[L.grammar,R.grammar].filter(Boolean).sort((a,b)=>String(b.date).localeCompare(String(a.date)));out.grammar=g[0]||null;
